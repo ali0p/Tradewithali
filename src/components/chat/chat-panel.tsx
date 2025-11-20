@@ -1,7 +1,6 @@
 'use client';
 
-import { useActionState } from 'react';
-import { useEffect, useRef } from 'react';
+import { useActionState, useEffect, useRef } from 'react';
 import { submitQuery } from '@/app/actions';
 import { ChatInput } from './chat-input';
 import { MessageList } from './message-list';
