@@ -27,7 +27,7 @@ export function Header() {
         <div className="flex items-center gap-6">
           <Link href="/" className="flex items-center gap-2">
             <LineChart className="h-7 w-7 text-primary" />
-            <span className="text-lg font-bold">CryptoPulse AI</span>
+            <span className="text-lg font-bold">CryptoClarity AI</span>
           </Link>
           <nav className="hidden items-center gap-4 md:flex">
             {navigation.map((item) => (

@@ -11,8 +11,8 @@ const fontBody = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'CryptoPulse AI',
-  description: 'Get real-time crypto news, market insights, and trade suggestions with CryptoPulse AI.',
+  title: 'CryptoClarity AI',
+  description: 'Get real-time crypto news, market insights, and trade suggestions with CryptoClarity AI.',
 };
 
 export default function RootLayout({
