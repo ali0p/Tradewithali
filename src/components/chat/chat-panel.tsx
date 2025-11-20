@@ -1,6 +1,6 @@
 'use client';
 
-import { useFormState } from 'react-dom';
+import { useActionState } from 'react';
 import { useEffect, useRef } from 'react';
 import { submitQuery } from '@/app/actions';
 import { ChatInput } from './chat-input';
@@ -19,7 +19,7 @@ const initialState: ChatState = {
 };
 
 export function ChatPanel() {
-  const [state, formAction] = useFormState(submitQuery, initialState);
+  const [state, formAction] = useActionState(submitQuery, initialState);
   const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
