@@ -2,6 +2,7 @@
 
 import { getCryptoPrediction } from '@/ai/flows/get-crypto-prediction';
 import { summarizeExpertAnalysis } from '@/ai/flows/summarize-expert-analysis';
+import { suggestTrade } from '@/ai/flows/suggest-trade';
 import { cryptoData } from '@/lib/data';
 
 export type Message = {
@@ -42,7 +43,18 @@ export async function submitQuery(
     const containsUrdu = /[\u0600-\u06FF]/.test(userInput);
     const instruction = containsUrdu ? ' Respond in Urdu.' : '';
 
-    if (lowerCaseInput.includes('predict') || lowerCaseInput.includes('rise') || (containsUrdu && (userInput.includes('پیشین گوئی') || userInput.includes('بڑھے')))) {
+    if (lowerCaseInput.includes('suggest a trade') || (containsUrdu && userInput.includes('تجارت تجویز کریں'))) {
+      const tradeSuggestion = await suggestTrade({ query: userInput + instruction });
+      const formatCurrency = (amount: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(amount);
+      
+      aiResponseContent = `**Trade Suggestion: ${tradeSuggestion.coin}**\n
+- **Action:** ${tradeSuggestion.action}
+- **Entry Price:** ${formatCurrency(tradeSuggestion.entryPrice)}
+- **Target Price:** ${formatCurrency(tradeSuggestion.targetPrice)}
+- **Stop-Loss:** ${formatCurrency(tradeSuggestion.stopLoss)}\n
+**Reasoning:** ${tradeSuggestion.reasoning}`;
+
+    } else if (lowerCaseInput.includes('predict') || lowerCaseInput.includes('rise') || (containsUrdu && (userInput.includes('پیشین گوئی') || userInput.includes('بڑھے')))) {
       const prediction = await getCryptoPrediction({ query: userInput + instruction });
       aiResponseContent = `Based on my analysis, **${prediction.coin}** shows potential for a short-term price increase. \n\n**Reasoning:** ${prediction.reason}`;
        if (containsUrdu) {
