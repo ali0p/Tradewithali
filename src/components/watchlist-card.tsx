@@ -8,7 +8,14 @@ import {
   ResponsiveContainer,
   Tooltip,
 } from 'recharts';
-
+import {
+  BitcoinIcon,
+  EthereumIcon,
+  SolanaIcon,
+  CardanoIcon,
+  AvalancheIcon,
+  ChainlinkIcon,
+} from '@/components/icons';
 import {
   Card,
   CardContent,
@@ -18,18 +25,28 @@ import {
 import { cn } from '@/lib/utils';
 import type { cryptoData } from '@/lib/data';
 
+const iconMap = {
+  BitcoinIcon,
+  EthereumIcon,
+  SolanaIcon,
+  CardanoIcon,
+  AvalancheIcon,
+  ChainlinkIcon,
+};
+
 type WatchlistCardProps = {
   crypto: (typeof cryptoData)[0];
 };
 
 export function WatchlistCard({ crypto }: WatchlistCardProps) {
   const isPositiveChange = crypto.change >= 0;
+  const Icon = iconMap[crypto.icon as keyof typeof iconMap] || BitcoinIcon;
 
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between pb-2">
         <CardTitle className="flex items-center gap-3 text-base font-medium">
-          <crypto.icon className="h-7 w-7" />
+          <Icon className="h-7 w-7" />
           {crypto.name}
           <span className="text-sm text-muted-foreground">{crypto.symbol}</span>
         </CardTitle>
@@ -77,6 +94,7 @@ export function WatchlistCard({ crypto }: WatchlistCardProps) {
                     }
                     stopOpacity={0.4}
                   />
+
                   <stop
                     offset="95%"
                     stopColor={
