@@ -12,7 +12,7 @@ const initialState: ChatState = {
       id: '0',
       role: 'assistant',
       content:
-        "Hello! I'm CryptoClarity AI. Ask me for crypto predictions, news, or summaries. For example: 'Which coin is likely to rise today?'",
+        "Hello! I'm CryptoPulse AI. Get real-time crypto news, market insights, and trade suggestions. Ask which coins to trade today, track top movers, and receive data-driven predictions with explanations.",
     },
   ],
 };
