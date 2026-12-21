@@ -22,9 +22,7 @@ export function ChatInput() {
     const file = e.target.files?.[0];
     if (file) {
       const reader = new FileReader();
-      reader.onloadend = () => {
-        setImagePreview(reader.result as string);
-      };
+      reader.onloadend = () => setImagePreview(reader.result as string);
       reader.readAsDataURL(file);
     }
     e.target.value = '';
@@ -36,15 +34,11 @@ export function ChatInput() {
       const mediaRecorder = new MediaRecorder(stream);
       mediaRecorderRef.current = mediaRecorder;
       chunksRef.current = [];
-      mediaRecorder.ondataavailable = (e) => {
-        if (e.data.size > 0) chunksRef.current.push(e.data);
-      };
+      mediaRecorder.ondataavailable = (e) => chunksRef.current.push(e.data);
       mediaRecorder.onstop = () => {
         const blob = new Blob(chunksRef.current, { type: 'audio/webm' });
         const reader = new FileReader();
-        reader.onloadend = () => {
-          setAudioUri(reader.result as string);
-        };
+        reader.onloadend = () => setAudioUri(reader.result as string);
         reader.readAsDataURL(blob);
         stream.getTracks().forEach(track => track.stop());
       };
@@ -72,35 +66,21 @@ export function ChatInput() {
   return (
     <div className="border-t border-white/5 bg-background/95 backdrop-blur-xl safe-bottom">
       <div className="container mx-auto max-w-4xl p-2 sm:p-2.5">
-        {/* Attachment Previews */}
         {(imagePreview || audioUri) && (
-          <div className="mb-2 flex flex-wrap gap-2 animate-in fade-in slide-in-from-bottom-2 px-1">
+          <div className="mb-2 flex flex-wrap gap-2 px-1">
             {imagePreview && (
-              <div className="relative h-10 w-10 overflow-hidden rounded-lg border border-primary/30 shadow-xl">
-                <Image 
-                  src={imagePreview} 
-                  alt="Preview" 
-                  fill 
-                  className="object-cover" 
-                />
-                <button
-                  type="button"
-                  onClick={() => setImagePreview(null)}
-                  className="absolute right-0.5 top-0.5 rounded-full bg-black/60 p-0.5 text-white"
-                >
+              <div className="relative h-10 w-10 overflow-hidden rounded-lg border border-primary/30">
+                <Image src={imagePreview} alt="Preview" fill className="object-cover" />
+                <button type="button" onClick={() => setImagePreview(null)} className="absolute right-0.5 top-0.5 rounded-full bg-black/60 p-0.5 text-white">
                   <X size={8} />
                 </button>
               </div>
             )}
             {audioUri && (
-              <div className="flex h-8 items-center gap-2 rounded-lg border border-primary/30 bg-primary/5 px-2 shadow-xl">
+              <div className="flex h-7 items-center gap-2 rounded-lg border border-primary/30 bg-primary/5 px-2">
                 <Mic size={10} className="text-primary" />
-                <span className="text-[8px] font-bold text-zinc-100">Audio</span>
-                <button
-                  type="button"
-                  onClick={() => setAudioUri(null)}
-                  className="text-zinc-500 hover:text-white"
-                >
+                <span className="text-[8px] font-bold text-zinc-100">Audio Record</span>
+                <button type="button" onClick={() => setAudioUri(null)} className="text-zinc-500">
                   <X size={10} />
                 </button>
               </div>
@@ -108,52 +88,21 @@ export function ChatInput() {
           </div>
         )}
 
-        {/* Integrated Action Bar - Compact for Mobile */}
-        <div className="relative flex items-center gap-1 bg-zinc-900/60 border border-white/10 rounded-2xl p-1 shadow-inner group focus-within:border-primary/20 transition-all">
+        <div className="relative flex items-center gap-1 bg-zinc-900/60 border border-white/10 rounded-2xl p-1 shadow-inner focus-within:border-primary/20 transition-all">
           <input type="file" accept="image/*" className="hidden" ref={fileInputRef} onChange={handleFileChange} />
           <input type="hidden" name="imageUri" value={imagePreview || ''} />
           <input type="hidden" name="audioUri" value={audioUri || ''} />
           
           <div className="flex items-center">
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              className="h-8 w-8 rounded-xl text-zinc-400 hover:text-primary active:scale-90 transition-all"
-              onClick={() => {
-                fileInputRef.current?.removeAttribute('capture');
-                fileInputRef.current?.click();
-              }}
-              disabled={pending}
-            >
+            <Button type="button" variant="ghost" size="icon" className="h-8 w-8 rounded-xl text-zinc-400 hover:text-primary" onClick={() => fileInputRef.current?.click()} disabled={pending}>
               <ImageIcon className="h-4 w-4" />
             </Button>
 
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              className="h-8 w-8 rounded-xl text-zinc-400 hover:text-primary active:scale-90 transition-all"
-              onClick={() => {
-                fileInputRef.current?.setAttribute('capture', 'environment');
-                fileInputRef.current?.click();
-              }}
-              disabled={pending}
-            >
+            <Button type="button" variant="ghost" size="icon" className="h-8 w-8 rounded-xl text-zinc-400 hover:text-primary" onClick={() => { fileInputRef.current?.setAttribute('capture', 'environment'); fileInputRef.current?.click(); }} disabled={pending}>
               <Camera className="h-4 w-4" />
             </Button>
 
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              className={cn(
-                "h-8 w-8 rounded-xl active:scale-90 transition-all",
-                isRecording ? "text-red-500 animate-pulse bg-red-500/10" : "text-zinc-400 hover:text-primary"
-              )}
-              onClick={isRecording ? stopRecording : startRecording}
-              disabled={pending}
-            >
+            <Button type="button" variant="ghost" size="icon" className={cn("h-8 w-8 rounded-xl", isRecording ? "text-red-500 animate-pulse bg-red-500/10" : "text-zinc-400 hover:text-primary")} onClick={isRecording ? stopRecording : startRecording} disabled={pending}>
               {isRecording ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
             </Button>
           </div>
@@ -161,25 +110,13 @@ export function ChatInput() {
           <Textarea
             ref={textareaRef}
             name="message"
-            placeholder={isRecording ? "Recording..." : "Type message..."}
-            className="min-h-[32px] max-h-20 w-full resize-none border-none bg-transparent py-1.5 pl-2 pr-2 text-sm leading-tight focus-visible:ring-0 placeholder:text-zinc-600"
+            placeholder={isRecording ? "Recording..." : "Mesg..."}
+            className="min-h-[32px] max-h-20 w-full resize-none border-none bg-transparent py-1.5 pl-2 pr-2 text-xs sm:text-sm focus-visible:ring-0 placeholder:text-zinc-600"
             required={!imagePreview && !audioUri}
             disabled={pending || isRecording}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' && !e.shiftKey) {
-                e.preventDefault();
-                e.currentTarget.form?.requestSubmit();
-              }
-            }}
           />
 
-          <Button
-            type="submit"
-            size="icon"
-            className="h-8 w-8 rounded-xl vip-gradient text-background shadow-md disabled:opacity-50 active:scale-95 transition-transform shrink-0"
-            disabled={pending || isRecording}
-            aria-label="Send message"
-          >
+          <Button type="submit" size="icon" className="h-8 w-8 rounded-xl vip-gradient text-background shadow-md shrink-0" disabled={pending || isRecording}>
             <Send className="h-4 w-4" />
           </Button>
         </div>

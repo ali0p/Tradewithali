@@ -27,21 +27,13 @@ export function MessageList({ messages, onEdit, onDelete }: MessageListProps) {
   }, [messages, pending]);
 
   return (
-    <div
-      ref={listRef}
-      className="flex-1 space-y-4 overflow-y-auto px-3 sm:px-4 pb-20 pt-4 scrollbar-hide"
-    >
+    <div ref={listRef} className="flex-1 space-y-4 overflow-y-auto px-3 pb-20 pt-4 scrollbar-hide">
       {messages.map((message) => (
-        <ChatMessage 
-          key={message.id} 
-          {...message} 
-          onEdit={onEdit}
-          onDelete={onDelete}
-        />
+        <ChatMessage key={message.id} {...message} onEdit={onEdit} onDelete={onDelete} />
       ))}
       {pending && (
         <div className="flex items-start gap-3 mb-8">
-          <div className="flex h-8 w-8 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg bg-primary/20 text-primary">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/20 text-primary">
             <div className="flex items-center space-x-1">
               <div className="h-1 w-1 animate-bounce rounded-full bg-primary [animation-delay:-0.3s]" />
               <div className="h-1 w-1 animate-bounce rounded-full bg-primary [animation-delay:-0.15s]" />

@@ -60,19 +60,6 @@
   padding-bottom: env(safe-area-inset-bottom);
 }
 
-::-webkit-scrollbar {
-  width: 3px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: hsl(var(--border));
-  border-radius: 10px;
-}
-
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
