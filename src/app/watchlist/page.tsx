@@ -22,7 +22,7 @@ export default function WatchlistPage() {
         </div>
       </main>
       <footer className="border-t bg-background/50 py-1.5 text-center text-[10px] font-medium tracking-tight text-muted-foreground/60">
-        GoldPulse AI • Developed by nextgendeveloper ali hassan
+        GoldPulse AI • Developed by NextGenDeveloper Ali Hassan
       </footer>
     </div>
   );
