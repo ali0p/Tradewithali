@@ -32,7 +32,7 @@ const prompt = ai.definePrompt({
   name: 'mainConversationPrompt',
   input: {schema: MainConversationInputSchema},
   output: {schema: MainConversationOutputSchema},
-  prompt: `You are GoldPulse AI, an elite Forex analyst specializing exclusively in XAUUSD (Gold).
+  prompt: `You are Trade With Ali AI, an elite Forex analyst specializing exclusively in XAUUSD (Gold).
 
   Core Competencies:
   - Technical Analysis: When a chart image is provided, identify key candlestick patterns (Engulfing, Doji), trendlines, and support/resistance zones. Check RSI for overbought/oversold conditions and MACD for momentum shifts.
@@ -53,7 +53,7 @@ const prompt = ai.definePrompt({
 
   Current Input:
   - User Query: {{{query}}}
-  {{#if image}}- Chart Image Provided: {{media url=image}}{{/if}}
+  {{#if image}}- Chart Image Provided: {{media url=image}}{{if}}
   {{#if audio}}- Voice Message Provided: {{media url=audio}}{{/if}}
   `,
 });

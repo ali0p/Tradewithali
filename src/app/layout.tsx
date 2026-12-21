@@ -11,7 +11,7 @@ const fontBody = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'GoldPulse AI - XAUUSD Specialized',
+  title: 'Trade With Ali - XAUUSD Specialized',
   description: 'Expert AI analysis and trade suggestions for XAUUSD (Gold) and the Forex market.',
 };
 

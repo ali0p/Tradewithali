@@ -12,7 +12,7 @@ const initialState: ChatState = {
       id: '0',
       role: 'assistant',
       content:
-        "Welcome to **GoldPulse AI**, your elite XAUUSD trading companion. \n\nI can help you with:\n- **Technical Analysis**: Upload a chart for instant pattern recognition.\n- **Trade Signals**: Ask 'Suggest a trade' for precision entry/exit levels.\n- **Voice Insights**: Record a voice message for hands-free analysis.\n- **Fundamental Analysis**: Ask about the DXY or NFP impact on Gold.\n\nHow can I assist your trading today?",
+        "Welcome to **Trade With Ali**, your elite XAUUSD trading companion. \n\nI can help you with:\n- **Technical Analysis**: Upload a chart for instant pattern recognition.\n- **Trade Signals**: Ask 'Suggest a trade' for precision entry/exit levels.\n- **Voice Insights**: Record a voice message for hands-free analysis.\n- **Fundamental Analysis**: Ask about the DXY or NFP impact on Gold.\n\nHow can I assist your trading today?",
     },
   ],
 };

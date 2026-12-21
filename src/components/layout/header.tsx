@@ -28,7 +28,7 @@ export function Header() {
           <Link href="/" className="flex items-center gap-2">
             <TrendingUp className="h-7 w-7 text-primary" />
             <div className="flex flex-col">
-              <span className="text-lg font-bold leading-none">GoldPulse AI</span>
+              <span className="text-lg font-bold leading-none">Trade With Ali</span>
             </div>
           </Link>
           <nav className="hidden items-center gap-4 md:flex">
