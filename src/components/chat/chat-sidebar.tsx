@@ -1,6 +1,6 @@
 'use client';
 
-import { MessageSquare, Plus, Trash2, History, LayoutDashboard, Settings, Sliders, Globe } from 'lucide-react';
+import { MessageSquare, Plus, Trash2, History, LayoutDashboard, Settings, Sliders, Globe, Shield } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
@@ -92,10 +92,10 @@ export function ChatSidebar({
         </ScrollArea>
       </div>
 
-      <div className="p-4 mt-auto border-t border-white/5 bg-black/20 space-y-3">
+      <div className="p-4 mt-auto border-t border-white/5 bg-black/20 space-y-4">
         <Dialog>
           <DialogTrigger asChild>
-            <Button variant="ghost" className="w-full justify-start gap-3 rounded-xl text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all text-xs h-10">
+            <Button variant="ghost" className="w-full justify-start gap-3 rounded-xl text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all h-10 text-xs">
               <Settings size={16} />
               Terminal Settings
             </Button>
@@ -137,6 +137,22 @@ export function ChatSidebar({
                     <SelectItem value="en">English</SelectItem>
                     <SelectItem value="ur">Urdu Script</SelectItem>
                     <SelectItem value="roman">Roman Urdu</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div className="space-y-3">
+                <Label className="text-[10px] font-black uppercase tracking-widest text-primary flex items-center gap-2">
+                  <Shield size={12} /> Analysis Mode
+                </Label>
+                <Select defaultValue="standard">
+                  <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-9 text-xs">
+                    <SelectValue placeholder="Select Mode" />
+                  </SelectTrigger>
+                  <SelectContent className="bg-zinc-900 border-white/10">
+                    <SelectItem value="standard">Standard Precision</SelectItem>
+                    <SelectItem value="aggressive">Aggressive Scalping</SelectItem>
+                    <SelectItem value="conservative">Conservative Swing</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
