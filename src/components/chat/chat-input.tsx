@@ -71,12 +71,12 @@ export function ChatInput() {
 
   return (
     <div className="border-t border-white/5 bg-background/95 backdrop-blur-xl safe-bottom">
-      <div className="container mx-auto max-w-4xl p-2 sm:p-3">
+      <div className="container mx-auto max-w-4xl p-2 sm:p-2.5">
         {/* Attachment Previews */}
         {(imagePreview || audioUri) && (
           <div className="mb-2 flex flex-wrap gap-2 animate-in fade-in slide-in-from-bottom-2 px-1">
             {imagePreview && (
-              <div className="relative h-10 w-10 overflow-hidden rounded-xl border border-primary/30 shadow-lg">
+              <div className="relative h-10 w-10 overflow-hidden rounded-lg border border-primary/30 shadow-xl">
                 <Image 
                   src={imagePreview} 
                   alt="Preview" 
@@ -93,11 +93,9 @@ export function ChatInput() {
               </div>
             )}
             {audioUri && (
-              <div className="flex h-10 items-center gap-2 rounded-xl border border-primary/30 bg-primary/5 px-2 shadow-md">
-                <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-primary text-background">
-                  <Mic size={10} />
-                </div>
-                <span className="text-[9px] font-bold text-zinc-100 uppercase tracking-tighter">Audio</span>
+              <div className="flex h-8 items-center gap-2 rounded-lg border border-primary/30 bg-primary/5 px-2 shadow-xl">
+                <Mic size={10} className="text-primary" />
+                <span className="text-[8px] font-bold text-zinc-100">Audio</span>
                 <button
                   type="button"
                   onClick={() => setAudioUri(null)}
@@ -110,7 +108,7 @@ export function ChatInput() {
           </div>
         )}
 
-        {/* Ultra-Compact Integrated Input Box */}
+        {/* Integrated Action Bar - Compact for Mobile */}
         <div className="relative flex items-center gap-1 bg-zinc-900/60 border border-white/10 rounded-2xl p-1 shadow-inner group focus-within:border-primary/20 transition-all">
           <input type="file" accept="image/*" className="hidden" ref={fileInputRef} onChange={handleFileChange} />
           <input type="hidden" name="imageUri" value={imagePreview || ''} />
@@ -163,8 +161,8 @@ export function ChatInput() {
           <Textarea
             ref={textareaRef}
             name="message"
-            placeholder={isRecording ? "Recording..." : "Message..."}
-            className="min-h-[32px] max-h-24 flex-1 resize-none border-none bg-transparent py-2 px-1 focus-visible:ring-0 text-[13px] leading-tight placeholder:text-zinc-600 scrollbar-hide"
+            placeholder={isRecording ? "Recording..." : "Type message..."}
+            className="min-h-[32px] max-h-20 w-full resize-none border-none bg-transparent py-1.5 pl-2 pr-2 text-sm leading-tight focus-visible:ring-0 placeholder:text-zinc-600"
             required={!imagePreview && !audioUri}
             disabled={pending || isRecording}
             onKeyDown={(e) => {
@@ -180,6 +178,7 @@ export function ChatInput() {
             size="icon"
             className="h-8 w-8 rounded-xl vip-gradient text-background shadow-md disabled:opacity-50 active:scale-95 transition-transform shrink-0"
             disabled={pending || isRecording}
+            aria-label="Send message"
           >
             <Send className="h-4 w-4" />
           </Button>
