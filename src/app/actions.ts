@@ -22,6 +22,7 @@ export async function submitQuery(
   const imageUri = formData.get('imageUri') as string;
   const audioUri = formData.get('audioUri') as string;
 
+  // Ensure we have at least one form of input
   if (!userInput && !audioUri && !imageUri) {
     return prevState;
   }
@@ -29,42 +30,42 @@ export async function submitQuery(
   const userMessage: Message = {
     id: Date.now().toString(),
     role: 'user',
-    content: userInput || (audioUri ? '[Voice Message]' : '[Image Analysis Request]'),
+    content: userInput || (audioUri ? '[Voice Message Captured]' : '[Chart Image Uploaded]'),
     image: imageUri || undefined,
   };
 
   const newMessages: Message[] = [...prevState.messages, userMessage];
 
-  let aiResponseContent = "I'm analyzing the markets for you...";
+  let aiResponseContent = "Analyzing the XAUUSD market dynamics...";
 
   try {
     const lowerCaseInput = (userInput || "").toLowerCase();
-    const containsUrdu = /[\u0600-\u06FF]/.test(userInput || "");
-    const instruction = containsUrdu ? ' Respond in Urdu.' : '';
+    const urduPattern = /[\u0600-\u06FF]/;
+    const isUrdu = urduPattern.test(userInput || "");
+    const languageInstruction = isUrdu ? ' Please respond in Urdu.' : ' Please respond in English.';
 
-    const isTradeQuery = lowerCaseInput.includes('suggest a trade') || 
-                         lowerCaseInput.includes('trade gold') || 
-                         lowerCaseInput.includes('xauusd signal') ||
-                         (containsUrdu && (userInput.includes('تجارت') || userInput.includes('سگنل')));
+    const tradeKeywords = ['suggest', 'trade', 'signal', 'entry', 'buy', 'sell', 'gold', 'xauusd', 'تجارت', 'سگنل'];
+    const isTradeQuery = tradeKeywords.some(keyword => lowerCaseInput.includes(keyword)) || 
+                         (isUrdu && (userInput.includes('تجارت') || userInput.includes('سگنل') || userInput.includes('سونا')));
 
-    if (isTradeQuery) {
+    if (isTradeQuery && lowerCaseInput.includes('suggest')) {
       const tradeSuggestion = await suggestTrade({ 
-        query: (userInput || "Suggest a gold trade") + instruction,
+        query: (userInput || "Suggest a professional gold trade setup") + languageInstruction,
         image: imageUri || undefined,
         audio: audioUri || undefined
       });
       
-      aiResponseContent = `### 🏆 XAUUSD Trade Signal\n
+      aiResponseContent = `### 🏆 XAUUSD Professional Signal\n
 - **Action:** ${tradeSuggestion.action}
-- **Entry:** $${tradeSuggestion.entryPrice.toFixed(2)}
-- **TP (Take Profit):** $${tradeSuggestion.targetPrice.toFixed(2)}
-- **SL (Stop Loss):** $${tradeSuggestion.stopLoss.toFixed(2)}\n
-**Market Rationale:**\n${tradeSuggestion.reasoning}`;
+- **Entry Price:** $${tradeSuggestion.entryPrice.toFixed(2)}
+- **Take Profit (TP):** $${tradeSuggestion.targetPrice.toFixed(2)}
+- **Stop Loss (SL):** $${tradeSuggestion.stopLoss.toFixed(2)}\n
+**Market Analysis:**\n${tradeSuggestion.reasoning}`;
 
     } else {
         const history = prevState.messages.map(m => ({ role: m.role, content: m.content }));
         const conversationResponse = await mainConversation({ 
-          query: (userInput || "Analyze this") + instruction, 
+          query: (userInput || "Perform technical analysis on this input") + languageInstruction, 
           history,
           image: imageUri || undefined,
           audio: audioUri || undefined
@@ -72,8 +73,10 @@ export async function submitQuery(
         aiResponseContent = conversationResponse.response;
     }
   } catch (error) {
-    console.error(error);
-    aiResponseContent = 'There was an issue analyzing the market data or media. Please try again.';
+    console.error('AI Processing Error:', error);
+    aiResponseContent = isUrdu 
+      ? 'مارکیٹ ڈیٹا یا میڈیا کے تجزیہ میں کچھ مسئلہ پیش آیا ہے۔ براہ کرم دوبارہ کوشش کریں۔' 
+      : 'There was an issue processing your market query or media files. Please ensure the chart is clear and try again.';
   }
 
   const aiMessage: Message = {

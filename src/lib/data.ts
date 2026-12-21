@@ -22,7 +22,7 @@ export const cryptoData = [
     id: 'dxy',
     name: 'US Dollar Index',
     symbol: 'DXY',
-    icon: 'DollarIcon',
+    icon: 'DXYIcon',
     price: 104.20,
     change: -0.45,
     volume: 0,

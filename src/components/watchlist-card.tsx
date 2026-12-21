@@ -4,17 +4,15 @@ import { ArrowDown, ArrowUp } from 'lucide-react';
 import {
   Area,
   AreaChart,
-  CartesianGrid,
   ResponsiveContainer,
   Tooltip,
 } from 'recharts';
 import {
-  BitcoinIcon,
-  EthereumIcon,
-  SolanaIcon,
-  CardanoIcon,
-  AvalancheIcon,
-  ChainlinkIcon,
+  GoldIcon,
+  DollarIcon,
+  EuroIcon,
+  PoundIcon,
+  DXYIcon,
 } from '@/components/icons';
 import {
   Card,
@@ -26,12 +24,11 @@ import { cn } from '@/lib/utils';
 import type { cryptoData } from '@/lib/data';
 
 const iconMap = {
-  BitcoinIcon,
-  EthereumIcon,
-  SolanaIcon,
-  CardanoIcon,
-  AvalancheIcon,
-  ChainlinkIcon,
+  GoldIcon,
+  DollarIcon,
+  EuroIcon,
+  PoundIcon,
+  DXYIcon,
 };
 
 type WatchlistCardProps = {
@@ -40,28 +37,33 @@ type WatchlistCardProps = {
 
 export function WatchlistCard({ crypto }: WatchlistCardProps) {
   const isPositiveChange = crypto.change >= 0;
-  const Icon = iconMap[crypto.icon as keyof typeof iconMap] || BitcoinIcon;
+  const Icon = iconMap[crypto.icon as keyof typeof iconMap] || GoldIcon;
 
   return (
-    <Card>
+    <Card className="overflow-hidden border-border/50 bg-card/50 transition-all hover:bg-card">
       <CardHeader className="flex flex-row items-center justify-between pb-2">
-        <CardTitle className="flex items-center gap-3 text-base font-medium">
-          <Icon className="h-7 w-7" />
-          {crypto.name}
-          <span className="text-sm text-muted-foreground">{crypto.symbol}</span>
+        <CardTitle className="flex items-center gap-3 text-base font-semibold">
+          <div className="rounded-full bg-background/50 p-2">
+            <Icon className="h-6 w-6" />
+          </div>
+          <div className="flex flex-col">
+            <span>{crypto.name}</span>
+            <span className="text-xs font-normal text-muted-foreground">{crypto.symbol}</span>
+          </div>
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <div className="flex items-center justify-between">
-          <div className="text-2xl font-bold">
+        <div className="flex items-end justify-between">
+          <div className="text-2xl font-bold tracking-tight">
             {new Intl.NumberFormat('en-US', {
               style: 'currency',
               currency: 'USD',
+              minimumFractionDigits: crypto.symbol === 'XAUUSD' ? 2 : 4,
             }).format(crypto.price)}
           </div>
           <div
             className={cn(
-              'flex items-center gap-1 text-sm font-medium',
+              'flex items-center gap-1 text-sm font-medium mb-1',
               isPositiveChange ? 'text-green-500' : 'text-red-500'
             )}
           >
@@ -73,7 +75,7 @@ export function WatchlistCard({ crypto }: WatchlistCardProps) {
             {Math.abs(crypto.change)}%
           </div>
         </div>
-        <div className="mt-4 h-24">
+        <div className="mt-4 h-24 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart
               data={crypto.chartData}
@@ -89,17 +91,12 @@ export function WatchlistCard({ crypto }: WatchlistCardProps) {
                 >
                   <stop
                     offset="5%"
-                    stopColor={
-                      isPositiveChange ? 'var(--color-green)' : 'var(--color-red)'
-                    }
-                    stopOpacity={0.4}
+                    stopColor={isPositiveChange ? '#22c55e' : '#ef4444'}
+                    stopOpacity={0.3}
                   />
-
                   <stop
                     offset="95%"
-                    stopColor={
-                      isPositiveChange ? 'var(--color-green)' : 'var(--color-red)'
-                    }
+                    stopColor={isPositiveChange ? '#22c55e' : '#ef4444'}
                     stopOpacity={0}
                   />
                 </linearGradient>
@@ -108,6 +105,7 @@ export function WatchlistCard({ crypto }: WatchlistCardProps) {
                 contentStyle={{
                   backgroundColor: 'hsl(var(--background))',
                   borderColor: 'hsl(var(--border))',
+                  borderRadius: '8px',
                   fontSize: '12px',
                 }}
                 labelStyle={{ fontWeight: 'bold' }}
@@ -115,6 +113,7 @@ export function WatchlistCard({ crypto }: WatchlistCardProps) {
                   new Intl.NumberFormat('en-US', {
                     style: 'currency',
                     currency: 'USD',
+                    minimumFractionDigits: crypto.symbol === 'XAUUSD' ? 2 : 4,
                   }).format(value),
                   'Price',
                 ]}
@@ -122,7 +121,7 @@ export function WatchlistCard({ crypto }: WatchlistCardProps) {
               <Area
                 type="monotone"
                 dataKey="price"
-                stroke={isPositiveChange ? 'var(--color-green)' : 'var(--color-red)'}
+                stroke={isPositiveChange ? '#22c55e' : '#ef4444'}
                 strokeWidth={2}
                 fillOpacity={1}
                 fill={`url(#color-${crypto.id})`}
@@ -130,12 +129,6 @@ export function WatchlistCard({ crypto }: WatchlistCardProps) {
             </AreaChart>
           </ResponsiveContainer>
         </div>
-        <style jsx>{`
-          :root {
-            --color-green: #22c55e;
-            --color-red: #ef4444;
-          }
-        `}</style>
       </CardContent>
     </Card>
   );

@@ -12,7 +12,7 @@ const initialState: ChatState = {
       id: '0',
       role: 'assistant',
       content:
-        "Welcome to **GoldPulse AI**. I am your specialized XAUUSD market assistant. Get real-time Gold news, technical analysis, and trade signals. Ask me 'Suggest a trade for Gold' or ask about the impact of the DXY on XAUUSD.",
+        "Welcome to **GoldPulse AI**, your elite XAUUSD trading companion. \n\nI can help you with:\n- **Technical Analysis**: Upload a chart for instant pattern recognition.\n- **Trade Signals**: Ask 'Suggest a trade' for precision entry/exit levels.\n- **Voice Insights**: Record a voice message for hands-free analysis.\n- **Fundamental Analysis**: Ask about the DXY or NFP impact on Gold.\n\nHow can I assist your trading today?",
     },
   ],
 };
@@ -22,11 +22,14 @@ export function ChatPanel() {
   const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
-    formRef.current?.reset();
+    // Reset form fields after submission
+    if (formRef.current) {
+      formRef.current.reset();
+    }
   }, [state.messages.length]);
 
   return (
-    <div className="relative flex h-full flex-col">
+    <div className="relative flex h-full flex-col bg-background/50">
       <form ref={formRef} action={formAction} className="flex h-full flex-col">
         <MessageList messages={state.messages} />
         <ChatInput />
