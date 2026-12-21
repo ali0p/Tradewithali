@@ -1,6 +1,6 @@
 'use client';
 
-import { Bot, User, Copy, Edit2, Trash2, Check } from 'lucide-react';
+import { Bot, User, Copy, Edit2, Trash2, Check, Sparkles } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { Message } from '@/app/actions';
 import ReactMarkdown from 'react-markdown';
@@ -33,7 +33,7 @@ export function ChatMessage({
     setIsCopied(true);
     setTimeout(() => setIsCopied(false), 2000);
     toast({
-      description: "Message copied to clipboard",
+      description: "Analysis copied to clipboard",
     });
   };
 
@@ -45,54 +45,66 @@ export function ChatMessage({
   return (
     <div
       className={cn(
-        'group flex items-start gap-4',
+        'group flex items-start gap-4 mb-8',
         !isAssistant && 'flex-row-reverse'
       )}
     >
       <div
         className={cn(
-          'flex h-10 w-10 shrink-0 items-center justify-center rounded-full',
-          isAssistant ? 'bg-primary/10 text-primary' : 'bg-accent'
+          'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl shadow-lg transition-transform hover:scale-105',
+          isAssistant 
+            ? 'bg-gradient-to-tr from-primary to-yellow-600 text-background' 
+            : 'bg-zinc-800 text-zinc-400 border border-white/5'
         )}
       >
-        {isAssistant ? <Bot size={20} /> : <User size={20} />}
+        {isAssistant ? <Sparkles size={18} /> : <User size={18} />}
       </div>
-      <div className="relative max-w-[80%] space-y-2">
+      
+      <div className={cn(
+        "relative max-w-[85%] space-y-2",
+        !isAssistant && "text-right"
+      )}>
         <div
           className={cn(
-            'rounded-lg px-4 py-3',
-            isAssistant ? 'bg-card' : 'bg-primary text-primary-foreground shadow-lg'
+            'rounded-2xl px-5 py-4 shadow-xl border backdrop-blur-md transition-all',
+            isAssistant 
+              ? 'bg-zinc-900/50 border-white/5 text-zinc-100' 
+              : 'bg-primary border-primary/20 text-background font-medium'
           )}
         >
           {image && (
-            <div className="mb-3 relative aspect-video w-full overflow-hidden rounded-md border border-border/50 bg-muted">
+            <div className="mb-4 relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-black/40 group/img">
               <Image 
                 src={image} 
-                alt="Uploaded chart" 
+                alt="Market Analysis Chart" 
                 fill 
-                className="object-contain" 
+                className="object-contain transition-transform duration-500 group-hover/img:scale-105" 
               />
             </div>
           )}
           
           {isEditing ? (
-            <div className="space-y-2">
+            <div className="space-y-3">
               <textarea
-                className="w-full min-h-[60px] bg-background/50 text-foreground rounded border border-border p-2 text-sm focus:outline-none focus:ring-1 focus:ring-primary"
+                className="w-full min-h-[80px] bg-black/40 text-foreground rounded-xl border border-white/10 p-3 text-sm focus:outline-none focus:ring-1 focus:ring-primary"
                 value={editValue}
                 onChange={(e) => setEditValue(e.target.value)}
               />
               <div className="flex justify-end gap-2">
-                <Button size="sm" variant="ghost" onClick={() => setIsEditing(false)}>Cancel</Button>
-                <Button size="sm" onClick={handleSaveEdit}>Save</Button>
+                <Button size="sm" variant="ghost" className="rounded-lg text-[10px] uppercase font-bold" onClick={() => setIsEditing(false)}>Cancel</Button>
+                <Button size="sm" className="rounded-lg text-[10px] uppercase font-bold bg-primary text-background" onClick={handleSaveEdit}>Save</Button>
               </div>
             </div>
           ) : (
-            <div className="prose prose-sm prose-invert max-w-none text-current">
+            <div className={cn(
+              "prose prose-sm prose-invert max-w-none prose-p:leading-relaxed prose-strong:text-primary",
+              !isAssistant && "prose-p:text-background prose-strong:text-background font-semibold"
+            )}>
               <ReactMarkdown
                 components={{
-                  p: ({ node, ...props }) => <p className="mb-2 last:mb-0" {...props} />,
-                  strong: ({ node, ...props }) => <strong className="font-semibold" {...props} />,
+                  p: ({ node, ...props }) => <p className="mb-3 last:mb-0" {...props} />,
+                  strong: ({ node, ...props }) => <strong className="font-black" {...props} />,
+                  h3: ({ node, ...props }) => <h3 className="text-primary font-black uppercase tracking-wider text-xs mb-2" {...props} />,
                 }}
               >
                 {content}
@@ -102,31 +114,31 @@ export function ChatMessage({
         </div>
 
         <div className={cn(
-          "flex items-center gap-1 opacity-0 transition-opacity group-hover:opacity-100",
+          "flex items-center gap-2 opacity-0 transition-opacity group-hover:opacity-100 px-1",
           !isAssistant && "flex-row-reverse"
         )}>
           <button
             onClick={handleCopy}
-            className="p-1 text-muted-foreground hover:text-primary transition-colors"
-            title="Copy"
+            className="p-1.5 text-muted-foreground/60 hover:text-primary transition-colors bg-white/5 rounded-lg border border-white/5"
+            title="Copy Analysis"
           >
-            {isCopied ? <Check size={14} className="text-green-500" /> : <Copy size={14} />}
+            {isCopied ? <Check size={14} className="text-green-500" /> : <Copy size={12} />}
           </button>
           {!isAssistant && (
             <>
               <button
                 onClick={() => setIsEditing(true)}
-                className="p-1 text-muted-foreground hover:text-primary transition-colors"
+                className="p-1.5 text-muted-foreground/60 hover:text-primary transition-colors bg-white/5 rounded-lg border border-white/5"
                 title="Edit"
               >
-                <Edit2 size={14} />
+                <Edit2 size={12} />
               </button>
               <button
                 onClick={() => onDelete?.(id)}
-                className="p-1 text-muted-foreground hover:text-destructive transition-colors"
+                className="p-1.5 text-muted-foreground/60 hover:text-destructive transition-colors bg-white/5 rounded-lg border border-white/5"
                 title="Delete"
               >
-                <Trash2 size={14} />
+                <Trash2 size={12} />
               </button>
             </>
           )}
