@@ -7,6 +7,9 @@ import { MessageList } from './message-list';
 import { ChatSidebar } from './chat-sidebar';
 import type { ChatState, Message } from '@/app/actions';
 import { useToast } from '@/hooks/use-toast';
+import { Header } from '@/components/layout/header';
+import { useIsMobile } from '@/hooks/use-mobile';
+import { Sheet, SheetContent } from '@/components/ui/sheet';
 
 const WELCOME_MESSAGE: Message = {
   id: '0',
@@ -24,6 +27,8 @@ type Thread = {
 
 export function ChatPanel() {
   const { toast } = useToast();
+  const isMobile = useIsMobile();
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [threads, setThreads] = useState<Thread[]>([]);
   const [activeThreadId, setActiveThreadId] = useState<string>('default');
   
@@ -62,9 +67,10 @@ export function ChatPanel() {
           return prev.map(t => t.id === activeThreadId ? { ...t, messages: state.messages } : t);
         } else {
           const firstUserMsg = state.messages.find(m => m.role === 'user')?.content || 'New Analysis';
+          const title = firstUserMsg.length > 30 ? firstUserMsg.substring(0, 30) + '...' : firstUserMsg;
           const newThread: Thread = {
             id: activeThreadId,
-            title: firstUserMsg.substring(0, 30) + (firstUserMsg.length > 30 ? '...' : ''),
+            title: title || 'New Analysis',
             date: new Date().toLocaleDateString(),
             messages: state.messages
           };
@@ -83,6 +89,7 @@ export function ChatPanel() {
     const thread = threads.find(t => t.id === id);
     if (thread) {
       setActiveThreadId(id);
+      setIsSidebarOpen(false);
       toast({ description: "Loading conversation history..." });
     }
   }, [threads, toast]);
@@ -102,25 +109,51 @@ export function ChatPanel() {
   }, [toast]);
 
   return (
-    <div className="flex h-full w-full bg-background/50">
-      <ChatSidebar 
-        threads={threads}
-        activeThreadId={activeThreadId}
-        onNewChat={handleNewChat}
-        onSelectThread={handleSelectThread}
-        onDeleteThread={handleDeleteThread}
-      />
+    <div className="flex h-screen w-full flex-col">
+      <Header onMenuClick={() => setIsSidebarOpen(true)} />
       
-      <div className="relative flex flex-1 flex-col overflow-hidden">
-        <form ref={formRef} action={formAction} className="flex h-full flex-col">
-          <MessageList 
-            messages={state.messages} 
-            onEdit={handleEditMessage}
-            onDelete={handleDeleteMessage}
+      <main className="flex-1 overflow-hidden relative flex bg-background/50">
+        {/* Desktop Sidebar */}
+        {!isMobile && (
+          <ChatSidebar 
+            threads={threads}
+            activeThreadId={activeThreadId}
+            onNewChat={handleNewChat}
+            onSelectThread={handleSelectThread}
+            onDeleteThread={handleDeleteThread}
           />
-          <ChatInput />
-        </form>
-      </div>
+        )}
+
+        {/* Mobile Sidebar (Drawer) */}
+        {isMobile && (
+          <Sheet open={isSidebarOpen} onOpenChange={setIsSidebarOpen}>
+            <SheetContent side="left" className="p-0 w-72 bg-zinc-950 border-white/5">
+              <ChatSidebar 
+                threads={threads}
+                activeThreadId={activeThreadId}
+                onNewChat={handleNewChat}
+                onSelectThread={handleSelectThread}
+                onDeleteThread={handleDeleteThread}
+              />
+            </SheetContent>
+          </Sheet>
+        )}
+        
+        <div className="relative flex flex-1 flex-col overflow-hidden">
+          <form ref={formRef} action={formAction} className="flex h-full flex-col">
+            <MessageList 
+              messages={state.messages} 
+              onEdit={handleEditMessage}
+              onDelete={handleDeleteMessage}
+            />
+            <ChatInput />
+          </form>
+        </div>
+      </main>
+      
+      <footer className="border-t bg-background/50 py-1.5 text-center text-[10px] font-medium tracking-tight text-muted-foreground/60">
+        Trade With Ali • Developed by NextGenDeveloper Ali Hassan
+      </footer>
     </div>
   );
 }
