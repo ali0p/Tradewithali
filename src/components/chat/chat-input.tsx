@@ -88,7 +88,7 @@ export function ChatInput() {
                   onClick={() => setImagePreview(null)}
                   className="absolute right-0.5 top-0.5 rounded-full bg-black/60 p-0.5 text-white"
                 >
-                  <X size={10} />
+                  <X size={8} />
                 </button>
               </div>
             )}
@@ -110,8 +110,8 @@ export function ChatInput() {
           </div>
         )}
 
-        {/* Compact Integrated Input Box */}
-        <div className="relative flex items-center gap-0.5 bg-zinc-900/60 border border-white/10 rounded-2xl p-1 shadow-inner group focus-within:border-primary/20 transition-all">
+        {/* Ultra-Compact Integrated Input Box */}
+        <div className="relative flex items-center gap-1 bg-zinc-900/60 border border-white/10 rounded-2xl p-1 shadow-inner group focus-within:border-primary/20 transition-all">
           <input type="file" accept="image/*" className="hidden" ref={fileInputRef} onChange={handleFileChange} />
           <input type="hidden" name="imageUri" value={imagePreview || ''} />
           <input type="hidden" name="audioUri" value={audioUri || ''} />
