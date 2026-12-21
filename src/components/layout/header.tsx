@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Bell, Bot, TrendingUp, Star } from 'lucide-react';
+import { Bell, Bot, TrendingUp, Star, User } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 
 import { Button } from '@/components/ui/button';
@@ -27,7 +27,10 @@ export function Header() {
         <div className="flex items-center gap-6">
           <Link href="/" className="flex items-center gap-2">
             <TrendingUp className="h-7 w-7 text-primary" />
-            <span className="text-lg font-bold">GoldPulse AI</span>
+            <div className="flex flex-col">
+              <span className="text-lg font-bold leading-none">GoldPulse AI</span>
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-primary/80">Personal Edition</span>
+            </div>
           </Link>
           <nav className="hidden items-center gap-4 md:flex">
             {navigation.map((item) => (
@@ -47,7 +50,11 @@ export function Header() {
           </nav>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2">
+          <div className="mr-2 hidden items-center gap-2 rounded-full bg-accent/50 px-3 py-1 md:flex">
+            <User className="h-3.5 w-3.5 text-primary" />
+            <span className="text-[11px] font-medium text-muted-foreground">User Workspace</span>
+          </div>
           <Popover>
             <PopoverTrigger asChild>
               <Button variant="ghost" size="icon">
