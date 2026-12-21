@@ -1,9 +1,8 @@
 'use server';
 
 /**
- * @fileOverview A conversational AI agent for Gold (XAUUSD) Forex trading.
- *
- * - mainConversation - Handles general Forex and Gold-related dialogue.
+ * @fileOverview A multimodal conversational AI agent for Gold (XAUUSD) Forex trading.
+ * Handles text, images (charts), and audio (voice) inputs.
  */
 
 import {ai} from '@/ai/genkit';
@@ -15,6 +14,8 @@ const MainConversationInputSchema = z.object({
     role: z.enum(['user', 'assistant']),
     content: z.string(),
   })).describe('The conversation history.'),
+  image: z.string().optional().describe('A chart or market image as a data URI.'),
+  audio: z.string().optional().describe('A voice message as a data URI.'),
 });
 export type MainConversationInput = z.infer<typeof MainConversationInputSchema>;
 
@@ -33,12 +34,15 @@ const prompt = ai.definePrompt({
   output: {schema: MainConversationOutputSchema},
   prompt: `You are GoldPulse AI, an elite Forex analyst specializing exclusively in XAUUSD (Gold).
 
-  Your expertise includes:
-  - Technical Analysis: Price action, support/resistance, RSI, MACD, and Fibonacci levels on Gold.
-  - Fundamental Analysis: Impact of the US Dollar Index (DXY), interest rates, inflation (CPI), employment data (NFP), and geopolitical events on Gold prices.
-  - Risk Management: Explaining why Gold is a safe-haven asset.
+  Capabilities:
+  - Technical Analysis: Analyze uploaded charts for price action, support/resistance, RSI, MACD, and Fibonacci levels.
+  - Fundamental Analysis: Evaluate US Dollar Index (DXY), interest rates, inflation (CPI), and NFP impact.
+  - Multimodal: Process voice queries and chart screenshots.
 
-  Provide helpful, accurate, and professional market insights. If a user asks about non-Forex topics, politely guide them back to Gold or Forex analysis.
+  Guidelines:
+  - If a chart is provided, perform a detailed technical breakdown.
+  - If audio is provided, address the spoken query with the same professional rigor as text.
+  - Always maintain focus on XAUUSD.
 
   Conversation History:
   {{#each history}}
@@ -46,6 +50,8 @@ const prompt = ai.definePrompt({
   {{/each}}
 
   User Query: {{{query}}}
+  {{#if image}}Chart Image: {{media url=image}}{{/if}}
+  {{#if audio}}Voice Message: {{media url=audio}}{{/if}}
   `,
 });
 

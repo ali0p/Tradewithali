@@ -2,6 +2,7 @@ import { Bot, User } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { Message } from '@/app/actions';
 import ReactMarkdown from 'react-markdown';
+import Image from 'next/image';
 
 type ChatMessageProps = Partial<Message> & {
   children?: React.ReactNode;
@@ -11,6 +12,7 @@ type ChatMessageProps = Partial<Message> & {
 export function ChatMessage({
   role = 'assistant',
   content,
+  image,
   children,
 }: ChatMessageProps) {
   const isAssistant = role === 'assistant';
@@ -32,10 +34,20 @@ export function ChatMessage({
       </div>
       <div
         className={cn(
-          'max-w-[80%] rounded-lg px-4 py-3',
+          'max-w-[80%] space-y-3 rounded-lg px-4 py-3',
           isAssistant ? 'bg-card' : 'bg-primary text-primary-foreground'
         )}
       >
+        {image && (
+          <div className="relative aspect-video w-full overflow-hidden rounded-md border border-border/50 bg-muted">
+            <Image 
+              src={image} 
+              alt="Uploaded chart" 
+              fill 
+              className="object-contain" 
+            />
+          </div>
+        )}
         <div className="prose prose-sm prose-invert max-w-none text-current">
           {content ? (
             <ReactMarkdown
