@@ -71,12 +71,12 @@ export function ChatInput() {
 
   return (
     <div className="border-t border-white/5 bg-background/95 backdrop-blur-xl safe-bottom">
-      <div className="container mx-auto max-w-4xl p-2 sm:p-2.5">
+      <div className="container mx-auto max-w-4xl p-2 sm:p-3">
         {/* Attachment Previews */}
         {(imagePreview || audioUri) && (
-          <div className="mb-2 flex flex-wrap gap-2 animate-in fade-in slide-in-from-bottom-2">
+          <div className="mb-2 flex flex-wrap gap-2 animate-in fade-in slide-in-from-bottom-2 px-1">
             {imagePreview && (
-              <div className="relative h-12 w-12 overflow-hidden rounded-xl border border-primary/30 shadow-lg">
+              <div className="relative h-10 w-10 overflow-hidden rounded-xl border border-primary/30 shadow-lg">
                 <Image 
                   src={imagePreview} 
                   alt="Preview" 
@@ -93,11 +93,11 @@ export function ChatInput() {
               </div>
             )}
             {audioUri && (
-              <div className="flex h-12 items-center gap-2 rounded-xl border border-primary/30 bg-primary/5 px-2.5 shadow-md">
+              <div className="flex h-10 items-center gap-2 rounded-xl border border-primary/30 bg-primary/5 px-2 shadow-md">
                 <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-primary text-background">
-                  <Mic size={12} />
+                  <Mic size={10} />
                 </div>
-                <span className="text-[10px] font-bold text-zinc-100">Voice Note</span>
+                <span className="text-[9px] font-bold text-zinc-100 uppercase tracking-tighter">Audio</span>
                 <button
                   type="button"
                   onClick={() => setAudioUri(null)}
@@ -110,12 +110,13 @@ export function ChatInput() {
           </div>
         )}
 
-        <div className="relative flex items-center gap-1 bg-zinc-900/60 border border-white/10 rounded-2xl p-1 shadow-inner group focus-within:border-primary/30 transition-colors">
+        {/* Compact Integrated Input Box */}
+        <div className="relative flex items-center gap-0.5 bg-zinc-900/60 border border-white/10 rounded-2xl p-1 shadow-inner group focus-within:border-primary/20 transition-all">
           <input type="file" accept="image/*" className="hidden" ref={fileInputRef} onChange={handleFileChange} />
           <input type="hidden" name="imageUri" value={imagePreview || ''} />
           <input type="hidden" name="audioUri" value={audioUri || ''} />
           
-          <div className="flex items-center gap-0.5">
+          <div className="flex items-center">
             <Button
               type="button"
               variant="ghost"
@@ -150,7 +151,7 @@ export function ChatInput() {
               size="icon"
               className={cn(
                 "h-8 w-8 rounded-xl active:scale-90 transition-all",
-                isRecording ? "bg-red-500/20 text-red-500 animate-pulse" : "text-zinc-400 hover:text-primary"
+                isRecording ? "text-red-500 animate-pulse bg-red-500/10" : "text-zinc-400 hover:text-primary"
               )}
               onClick={isRecording ? stopRecording : startRecording}
               disabled={pending}
@@ -159,22 +160,20 @@ export function ChatInput() {
             </Button>
           </div>
 
-          <div className="relative flex-1">
-            <Textarea
-              ref={textareaRef}
-              name="message"
-              placeholder={isRecording ? "Recording..." : "Message..."}
-              className="min-h-[36px] max-h-24 resize-none border-none bg-transparent py-2 pl-1 pr-1 focus-visible:ring-0 text-[13px] leading-tight placeholder:text-zinc-600 scrollbar-hide"
-              required={!imagePreview && !audioUri}
-              disabled={pending || isRecording}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' && !e.shiftKey) {
-                  e.preventDefault();
-                  e.currentTarget.form?.requestSubmit();
-                }
-              }}
-            />
-          </div>
+          <Textarea
+            ref={textareaRef}
+            name="message"
+            placeholder={isRecording ? "Recording..." : "Message..."}
+            className="min-h-[32px] max-h-24 flex-1 resize-none border-none bg-transparent py-2 px-1 focus-visible:ring-0 text-[13px] leading-tight placeholder:text-zinc-600 scrollbar-hide"
+            required={!imagePreview && !audioUri}
+            disabled={pending || isRecording}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                e.currentTarget.form?.requestSubmit();
+              }
+            }}
+          />
 
           <Button
             type="submit"
