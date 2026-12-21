@@ -12,7 +12,7 @@ const WELCOME_MESSAGE: Message = {
   id: '0',
   role: 'assistant',
   content:
-    "Welcome to **Trade With Ali**, your elite XAUUSD trading companion. \n\nI can help you with:\n- **Technical Analysis**: Upload a chart for instant pattern recognition.\n- **Trade Signals**: Ask 'Suggest a trade' for precision entry/exit levels.\n- **Voice Insights**: Record a voice message for hands-free analysis.\n- **Fundamental Analysis**: Ask about the DXY or NFP impact on Gold.\n\nHow can I assist your trading today?",
+    "Assalam-o-Alaikum, **Ali Bhai**! 🏆 \n\nTrade With Ali is live and ready for XAUUSD analysis. Share a chart, send a voice note, or just ask: *'Market kahan ja rahi hai?'*",
 };
 
 type Thread = {
@@ -76,18 +76,14 @@ export function ChatPanel() {
 
   const handleNewChat = useCallback(() => {
     setActiveThreadId(Date.now().toString());
-    // We can't directly reset useActionState, but we can trigger a soft reset via a key or local state
-    window.location.reload(); // Simplest way to reset the hook state for prototype
+    window.location.reload(); 
   }, []);
 
   const handleSelectThread = useCallback((id: string) => {
     const thread = threads.find(t => t.id === id);
     if (thread) {
       setActiveThreadId(id);
-      // In a real app, you'd navigate or update a shared store. 
-      // For this MVP, we'll alert the user as full page router navigation is cleaner.
       toast({ description: "Loading conversation history..." });
-      // Logic to actually replace 'state.messages' would require moving state up
     }
   }, [threads, toast]);
 
@@ -98,12 +94,10 @@ export function ChatPanel() {
   }, [activeThreadId, handleNewChat, toast]);
 
   const handleEditMessage = useCallback((id: string, newContent: string) => {
-    // Local state edit logic
     toast({ description: "Message updated" });
   }, [toast]);
 
   const handleDeleteMessage = useCallback((id: string) => {
-    // Local state delete logic
     toast({ description: "Message removed" });
   }, [toast]);
 
