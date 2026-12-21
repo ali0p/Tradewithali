@@ -10,7 +10,7 @@
     --card-foreground: 0 0% 98%;
     --popover: 240 10% 2%;
     --popover-foreground: 0 0% 98%;
-    --primary: 46 65% 52%; /* Professional Gold */
+    --primary: 46 65% 52%; 
     --primary-foreground: 240 10% 2%;
     --secondary: 240 5% 10%;
     --secondary-foreground: 0 0% 98%;
@@ -35,7 +35,7 @@
   body {
     @apply bg-background text-foreground antialiased selection:bg-primary/30;
     font-feature-settings: "rlig" 1, "calt" 1;
-    overscroll-behavior-y: none; /* Prevent pull-to-refresh feel */
+    overscroll-behavior-y: none;
   }
 }
 
@@ -60,7 +60,6 @@
   padding-bottom: env(safe-area-inset-bottom);
 }
 
-/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 3px;
 }

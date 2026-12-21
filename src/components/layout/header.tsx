@@ -13,7 +13,6 @@ export function Header({ onMenuClick }: HeaderProps) {
     <header className="border-b border-white/5 bg-background/80 backdrop-blur-md sticky top-0 z-50 safe-top">
       <div className="container mx-auto flex h-14 sm:h-16 max-w-7xl items-center justify-between px-3 sm:px-6">
         <div className="flex items-center gap-2 sm:gap-8">
-          {/* Mobile Menu Trigger - Larger tap target */}
           <Button
             variant="ghost"
             size="icon"
