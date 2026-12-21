@@ -1,6 +1,6 @@
 'use client';
 
-import { Bot, User, Copy, Edit2, Trash2, Check, Sparkles } from 'lucide-react';
+import { User, Copy, Edit2, Trash2, Check, Sparkles } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { Message } from '@/app/actions';
 import ReactMarkdown from 'react-markdown';
@@ -91,8 +91,8 @@ export function ChatMessage({
                 onChange={(e) => setEditValue(e.target.value)}
               />
               <div className="flex justify-end gap-2">
-                <Button size="sm" variant="ghost" onClick={() => setIsEditing(false)}>Cancel</Button>
-                <Button size="sm" className="bg-primary text-background" onClick={handleSaveEdit}>Save</Button>
+                <Button size="sm" variant="ghost" className="text-[10px] uppercase font-bold" onClick={() => setIsEditing(false)}>Cancel</Button>
+                <Button size="sm" className="text-[10px] uppercase font-bold bg-primary text-background" onClick={handleSaveEdit}>Save</Button>
               </div>
             </div>
           ) : (
@@ -119,7 +119,7 @@ export function ChatMessage({
         )}>
           <button
             onClick={handleCopy}
-            className="p-1.5 text-muted-foreground/60 hover:text-primary transition-colors bg-white/5 rounded-lg"
+            className="p-1.5 text-muted-foreground/60 hover:text-primary active:text-primary transition-colors bg-white/5 rounded-lg"
           >
             {isCopied ? <Check size={12} className="text-green-500" /> : <Copy size={12} />}
           </button>
