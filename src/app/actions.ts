@@ -2,7 +2,6 @@
 
 import { suggestTrade } from '@/ai/flows/suggest-trade';
 import { mainConversation } from '@/ai/flows/main-conversation';
-import { cryptoData } from '@/lib/data';
 
 export type Message = {
   id: string;
@@ -32,26 +31,29 @@ export async function submitQuery(
 
   const newMessages: Message[] = [...prevState.messages, userMessage];
 
-  // A slight delay to simulate thinking and improve UX
-  await new Promise(resolve => setTimeout(resolve, 1000));
+  await new Promise(resolve => setTimeout(resolve, 800));
 
-  let aiResponseContent = "Sorry, I can't answer that right now.";
+  let aiResponseContent = "I'm processing your market request...";
 
   try {
     const lowerCaseInput = userInput.toLowerCase();
     const containsUrdu = /[\u0600-\u06FF]/.test(userInput);
     const instruction = containsUrdu ? ' Respond in Urdu.' : '';
 
-    if (lowerCaseInput.includes('suggest a trade') || (containsUrdu && userInput.includes('تجارت تجویز کریں'))) {
+    const isTradeQuery = lowerCaseInput.includes('suggest a trade') || 
+                         lowerCaseInput.includes('trade gold') || 
+                         lowerCaseInput.includes('xauusd signal') ||
+                         (containsUrdu && (userInput.includes('تجارت') || userInput.includes('سگنل')));
+
+    if (isTradeQuery) {
       const tradeSuggestion = await suggestTrade({ query: userInput + instruction });
-      const formatCurrency = (amount: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(amount);
       
-      aiResponseContent = `**Trade Suggestion: ${tradeSuggestion.coin}**\n
+      aiResponseContent = `### 🏆 XAUUSD Trade Signal\n
 - **Action:** ${tradeSuggestion.action}
-- **Entry Price:** ${formatCurrency(tradeSuggestion.entryPrice)}
-- **Target Price:** ${formatCurrency(tradeSuggestion.targetPrice)}
-- **Stop-Loss:** ${formatCurrency(tradeSuggestion.stopLoss)}\n
-**Reasoning:** ${tradeSuggestion.reasoning}`;
+- **Entry:** $${tradeSuggestion.entryPrice.toFixed(2)}
+- **TP (Take Profit):** $${tradeSuggestion.targetPrice.toFixed(2)}
+- **SL (Stop Loss):** $${tradeSuggestion.stopLoss.toFixed(2)}\n
+**Market Rationale:**\n${tradeSuggestion.reasoning}`;
 
     } else {
         const history = prevState.messages.map(m => ({ role: m.role, content: m.content }));
@@ -60,7 +62,7 @@ export async function submitQuery(
     }
   } catch (error) {
     console.error(error);
-    aiResponseContent = 'An error occurred while processing your request. Please try again.';
+    aiResponseContent = 'There was an issue connecting to the market data. Please try again.';
   }
 
   const aiMessage: Message = {

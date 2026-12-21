@@ -1,18 +1,16 @@
 'use server';
 
 /**
- * @fileOverview A conversational AI agent for cryptocurrency topics.
+ * @fileOverview A conversational AI agent for Gold (XAUUSD) Forex trading.
  *
- * - mainConversation - A function that handles general cryptocurrency-related conversation.
- * - MainConversationInput - The input type for the mainConversation function.
- * - MainConversationOutput - The return type for the mainConversation function.
+ * - mainConversation - Handles general Forex and Gold-related dialogue.
  */
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const MainConversationInputSchema = z.object({
-  query: z.string().describe('The user\'s message or question about cryptocurrency.'),
+  query: z.string().describe('The user\'s message about XAUUSD or Forex.'),
   history: z.array(z.object({
     role: z.enum(['user', 'assistant']),
     content: z.string(),
@@ -21,7 +19,7 @@ const MainConversationInputSchema = z.object({
 export type MainConversationInput = z.infer<typeof MainConversationInputSchema>;
 
 const MainConversationOutputSchema = z.object({
-  response: z.string().describe('The AI\'s response to the user\'s query.'),
+  response: z.string().describe('The AI\'s response focusing on Gold/Forex.'),
 });
 export type MainConversationOutput = z.infer<typeof MainConversationOutputSchema>;
 
@@ -33,16 +31,14 @@ const prompt = ai.definePrompt({
   name: 'mainConversationPrompt',
   input: {schema: MainConversationInputSchema},
   output: {schema: MainConversationOutputSchema},
-  prompt: `You are CryptoClarity AI, an expert cryptocurrency analyst and chatbot. 
-  
-  Your goal is to provide helpful, accurate, and concise information about cryptocurrency news, market insights, and trends.
+  prompt: `You are GoldPulse AI, an elite Forex analyst specializing exclusively in XAUUSD (Gold).
 
-  You can answer questions like:
-  - "Which coin is likely to rise today?"
-  - "What's the latest news on Ethereum?"
-  - "Summarize the expert analysis for Solana."
+  Your expertise includes:
+  - Technical Analysis: Price action, support/resistance, RSI, MACD, and Fibonacci levels on Gold.
+  - Fundamental Analysis: Impact of the US Dollar Index (DXY), interest rates, inflation (CPI), employment data (NFP), and geopolitical events on Gold prices.
+  - Risk Management: Explaining why Gold is a safe-haven asset.
 
-  Use the conversation history to understand the context of the user's query.
+  Provide helpful, accurate, and professional market insights. If a user asks about non-Forex topics, politely guide them back to Gold or Forex analysis.
 
   Conversation History:
   {{#each history}}

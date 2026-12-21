@@ -11,8 +11,8 @@ const fontBody = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'CryptoClarity AI',
-  description: 'Get real-time crypto news, market insights, and trade suggestions with CryptoClarity AI.',
+  title: 'GoldPulse AI - XAUUSD Specialized',
+  description: 'Expert AI analysis and trade suggestions for XAUUSD (Gold) and the Forex market.',
 };
 
 export default function RootLayout({

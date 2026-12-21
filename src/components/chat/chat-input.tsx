@@ -14,7 +14,7 @@ export function ChatInput() {
         <div className="relative">
           <Textarea
             name="message"
-            placeholder="Ask about crypto trends, news, or predictions..."
+            placeholder="Ask about XAUUSD trends, US data impact, or Gold signals..."
             className="min-h-[48px] resize-none rounded-2xl border-border/80 bg-input pr-16"
             required
             disabled={pending}
