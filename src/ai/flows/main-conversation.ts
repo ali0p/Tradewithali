@@ -53,7 +53,7 @@ const prompt = ai.definePrompt({
 
   Current Input:
   - User Query: {{{query}}}
-  {{#if image}}- Chart Image Provided: {{media url=image}}{{if}}
+  {{#if image}}- Chart Image Provided: {{media url=image}}{{/if}}
   {{#if audio}}- Voice Message Provided: {{media url=audio}}{{/if}}
   `,
 });

@@ -19,8 +19,11 @@ export async function submitQuery(
   formData: FormData
 ): Promise<ChatState> {
   const userInput = formData.get('message') as string;
-  const imageUri = formData.get('imageUri') as string;
-  const audioUri = formData.get('audioUri') as string;
+  const imageUriRaw = formData.get('imageUri') as string;
+  const audioUriRaw = formData.get('audioUri') as string;
+
+  const imageUri = imageUriRaw || undefined;
+  const audioUri = audioUriRaw || undefined;
 
   // Ensure we have at least one form of input
   if (!userInput && !audioUri && !imageUri) {
@@ -34,7 +37,7 @@ export async function submitQuery(
     id: Date.now().toString(),
     role: 'user',
     content: userInput || (audioUri ? '[Voice Message Captured]' : '[Chart Image Uploaded]'),
-    image: imageUri || undefined,
+    image: imageUri,
   };
 
   const newMessages: Message[] = [...prevState.messages, userMessage];
@@ -46,14 +49,13 @@ export async function submitQuery(
     const languageInstruction = isUrdu ? ' Please respond in Urdu.' : ' Please respond in English.';
 
     const tradeKeywords = ['suggest', 'trade', 'signal', 'entry', 'buy', 'sell', 'gold', 'xauusd', 'تجارت', 'سگنل'];
-    const isTradeQuery = tradeKeywords.some(keyword => lowerCaseInput.includes(keyword)) || 
-                         (isUrdu && (userInput.includes('تجارت') || userInput.includes('سگنل') || userInput.includes('سونا')));
+    const isTradeQuery = tradeKeywords.some(keyword => lowerCaseInput.includes(keyword));
 
-    if (isTradeQuery && lowerCaseInput.includes('suggest')) {
+    if (isTradeQuery && (lowerCaseInput.includes('suggest') || lowerCaseInput.includes('تجویز'))) {
       const tradeSuggestion = await suggestTrade({ 
         query: (userInput || "Suggest a professional gold trade setup") + languageInstruction,
-        image: imageUri || undefined,
-        audio: audioUri || undefined
+        image: imageUri,
+        audio: audioUri
       });
       
       aiResponseContent = `### 🏆 XAUUSD Professional Signal\n
@@ -68,8 +70,8 @@ export async function submitQuery(
         const conversationResponse = await mainConversation({ 
           query: (userInput || "Perform technical analysis on this input") + languageInstruction, 
           history,
-          image: imageUri || undefined,
-          audio: audioUri || undefined
+          image: imageUri,
+          audio: audioUri
         });
         aiResponseContent = conversationResponse.response;
     }
