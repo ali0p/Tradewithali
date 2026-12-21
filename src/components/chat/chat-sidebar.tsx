@@ -1,9 +1,20 @@
 'use client';
 
-import { MessageSquare, Plus, Trash2, History, LayoutDashboard } from 'lucide-react';
+import { MessageSquare, Plus, Trash2, History, LayoutDashboard, Settings, Sliders, Globe, Shield } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 type ChatThread = {
   id: string;
@@ -81,7 +92,77 @@ export function ChatSidebar({
         </ScrollArea>
       </div>
 
-      <div className="p-6 mt-auto border-t border-white/5 bg-black/20">
+      <div className="p-4 mt-auto border-t border-white/5 bg-black/20 space-y-4">
+        <Dialog>
+          <DialogTrigger asChild>
+            <Button variant="ghost" className="w-full justify-start gap-3 rounded-xl text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all">
+              <Settings size={18} />
+              Terminal Settings
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="bg-zinc-950 border-white/10 text-white max-w-md rounded-3xl">
+            <DialogHeader>
+              <DialogTitle className="vip-text-gradient text-xl font-black uppercase tracking-tighter">Terminal Configurations</DialogTitle>
+              <DialogDescription className="text-zinc-500">
+                Adjust your VIP trading preferences and risk parameters.
+              </DialogDescription>
+            </DialogHeader>
+            <div className="space-y-6 py-4">
+              <div className="space-y-3">
+                <Label className="text-[10px] font-black uppercase tracking-widest text-primary flex items-center gap-2">
+                  <Sliders size={12} /> Risk Management
+                </Label>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-1.5">
+                    <Label htmlFor="balance" className="text-xs text-zinc-400">Default Balance ($)</Label>
+                    <Input id="balance" type="number" defaultValue="1000" className="bg-white/5 border-white/10 rounded-xl" />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label htmlFor="risk" className="text-xs text-zinc-400">Risk Per Trade (%)</Label>
+                    <Input id="risk" type="number" defaultValue="1" className="bg-white/5 border-white/10 rounded-xl" />
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                <Label className="text-[10px] font-black uppercase tracking-widest text-primary flex items-center gap-2">
+                  <Globe size={12} /> Language Preference
+                </Label>
+                <Select defaultValue="mixed">
+                  <SelectTrigger className="bg-white/5 border-white/10 rounded-xl">
+                    <SelectValue placeholder="Select Language" />
+                  </SelectTrigger>
+                  <SelectContent className="bg-zinc-900 border-white/10">
+                    <SelectItem value="mixed">Auto-Detect (Eng/Urdu)</SelectItem>
+                    <SelectItem value="en">Professional English</SelectItem>
+                    <SelectItem value="ur">Urdu Script (اردو)</SelectItem>
+                    <SelectItem value="roman">Roman Urdu</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div className="space-y-3">
+                <Label className="text-[10px] font-black uppercase tracking-widest text-primary flex items-center gap-2">
+                  <Shield size={12} /> Analysis Mode
+                </Label>
+                <Select defaultValue="standard">
+                  <SelectTrigger className="bg-white/5 border-white/10 rounded-xl">
+                    <SelectValue placeholder="Select Mode" />
+                  </SelectTrigger>
+                  <SelectContent className="bg-zinc-900 border-white/10">
+                    <SelectItem value="standard">Standard Precision</SelectItem>
+                    <SelectItem value="aggressive">Aggressive Scalping</SelectItem>
+                    <SelectItem value="conservative">Conservative Swing</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+            <Button className="w-full vip-gradient text-background font-black rounded-xl">
+              Save Configurations
+            </Button>
+          </DialogContent>
+        </Dialog>
+
         <div className="flex items-center gap-4 p-3 rounded-2xl bg-white/5 border border-white/5">
           <div className="h-10 w-10 rounded-xl bg-gradient-to-tr from-primary to-yellow-600 flex items-center justify-center text-background text-sm font-black shadow-inner">
             AH
