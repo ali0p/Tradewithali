@@ -7,9 +7,11 @@ import { ChatMessage } from './chat-message';
 
 type MessageListProps = {
   messages: Message[];
+  onEdit?: (id: string, content: string) => void;
+  onDelete?: (id: string) => void;
 };
 
-export function MessageList({ messages }: MessageListProps) {
+export function MessageList({ messages, onEdit, onDelete }: MessageListProps) {
   const { pending } = useFormStatus();
   const listRef = useRef<HTMLDivElement>(null);
 
@@ -22,17 +24,26 @@ export function MessageList({ messages }: MessageListProps) {
   return (
     <div
       ref={listRef}
-      className="flex-1 space-y-6 overflow-y-auto px-4 pb-20 pt-6"
+      className="flex-1 space-y-6 overflow-y-auto px-4 pb-24 pt-6"
     >
-      {messages.map((message, index) => (
-        <ChatMessage key={index} {...message} />
+      {messages.map((message) => (
+        <ChatMessage 
+          key={message.id} 
+          {...message} 
+          onEdit={onEdit}
+          onDelete={onDelete}
+        />
       ))}
       {pending && (
-        <ChatMessage role="assistant" status="pending">
+        <ChatMessage 
+          id="pending"
+          role="assistant" 
+          content=""
+        >
           <div className="flex items-center space-x-2">
-            <div className="h-2 w-2 animate-bounce rounded-full bg-muted-foreground [animation-delay:-0.3s]" />
-            <div className="h-2 w-2 animate-bounce rounded-full bg-muted-foreground [animation-delay:-0.15s]" />
-            <div className="h-2 w-2 animate-bounce rounded-full bg-muted-foreground" />
+            <div className="h-2 w-2 animate-bounce rounded-full bg-primary/40 [animation-delay:-0.3s]" />
+            <div className="h-2 w-2 animate-bounce rounded-full bg-primary/40 [animation-delay:-0.15s]" />
+            <div className="h-2 w-2 animate-bounce rounded-full bg-primary/40" />
           </div>
         </ChatMessage>
       )}
