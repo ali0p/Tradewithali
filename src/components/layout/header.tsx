@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Bell, Bot, TrendingUp, Star } from 'lucide-react';
+import { Bell, Bot, TrendingUp } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 
 import { Button } from '@/components/ui/button';
@@ -15,7 +15,6 @@ import { Separator } from '@/components/ui/separator';
 
 const navigation = [
   { name: 'Analysis', href: '/', icon: Bot },
-  { name: 'Markets', href: '/watchlist', icon: Star },
 ];
 
 export function Header() {
