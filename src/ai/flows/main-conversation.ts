@@ -2,7 +2,7 @@
 
 /**
  * @fileOverview A multimodal conversational AI agent for Gold (XAUUSD) Forex trading.
- * Handles text, images (charts), and audio (voice) inputs.
+ * Handles text, images (charts), and audio (voice) inputs in English, Urdu, and Roman Urdu.
  */
 
 import {ai} from '@/ai/genkit';
@@ -39,6 +39,12 @@ const prompt = ai.definePrompt({
   - Fundamental Analysis: Relate Gold price action to US Treasury Yields, DXY (Dollar Index), and safe-haven sentiment during geopolitical tensions.
   - Economic Data: Provide insights on how NFP (Non-Farm Payroll), CPI, and FOMC meetings impact Gold.
 
+  Language Support:
+  - You must respond in the SAME language used by the user.
+  - If the user uses Urdu (Arabic script), respond in professional Urdu.
+  - If the user uses Roman Urdu (Urdu written in English alphabets like "Gold buy karain?"), respond in Roman Urdu.
+  - If the user uses English, respond in English.
+
   Tone: Professional, data-driven, and authoritative.
 
   Interaction Guidelines:
@@ -53,8 +59,8 @@ const prompt = ai.definePrompt({
 
   Current Input:
   - User Query: {{{query}}}
-  {{#if image}}- Chart Image Provided: {{media url=image}}{{/if}}
-  {{#if audio}}- Voice Message Provided: {{media url=audio}}{{/if}}
+  {{#if image}}- Chart Image Provided: {{media url=image}}{{if}}
+  {{#if audio}}- Voice Message Provided: {{media url=audio}}{{if}}
   `,
 });
 

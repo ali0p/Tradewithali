@@ -31,7 +31,7 @@ export async function submitQuery(
   }
 
   const urduPattern = /[\u0600-\u06FF]/;
-  const isUrdu = urduPattern.test(userInput || "");
+  const isUrduScript = urduPattern.test(userInput || "");
 
   const userMessage: Message = {
     id: Date.now().toString(),
@@ -46,20 +46,23 @@ export async function submitQuery(
 
   try {
     const lowerCaseInput = (userInput || "").toLowerCase();
-    const languageInstruction = isUrdu ? ' Please respond in Urdu.' : ' Please respond in English.';
+    // Broad instruction to match user language and script
+    const languageInstruction = " (Respond in the same language and script as the query: English, Urdu, or Roman Urdu).";
 
-    const tradeKeywords = ['suggest', 'trade', 'signal', 'entry', 'buy', 'sell', 'gold', 'xauusd', 'تجارت', 'سگنل'];
+    const tradeKeywords = ['suggest', 'trade', 'signal', 'entry', 'buy', 'sell', 'gold', 'xauusd', 'تجارت', 'سگنل', 'lena', 'lenay', 'khareed', 'farokht'];
     const isTradeQuery = tradeKeywords.some(keyword => lowerCaseInput.includes(keyword));
 
-    if (isTradeQuery && (lowerCaseInput.includes('suggest') || lowerCaseInput.includes('تجویز'))) {
+    if (isTradeQuery && (lowerCaseInput.includes('suggest') || lowerCaseInput.includes('تجویز') || lowerCaseInput.includes('do'))) {
       const tradeSuggestion = await suggestTrade({ 
         query: (userInput || "Suggest a professional gold trade setup") + languageInstruction,
         image: imageUri,
         audio: audioUri
       });
       
+      const actionLabel = tradeSuggestion.action;
+      
       aiResponseContent = `### 🏆 XAUUSD Professional Signal\n
-- **Action:** ${tradeSuggestion.action}
+- **Action:** ${actionLabel}
 - **Entry Price:** $${tradeSuggestion.entryPrice.toFixed(2)}
 - **Take Profit (TP):** $${tradeSuggestion.targetPrice.toFixed(2)}
 - **Stop Loss (SL):** $${tradeSuggestion.stopLoss.toFixed(2)}\n
@@ -77,9 +80,9 @@ export async function submitQuery(
     }
   } catch (error) {
     console.error('AI Processing Error:', error);
-    aiResponseContent = isUrdu 
+    aiResponseContent = isUrduScript 
       ? 'مارکیٹ ڈیٹا یا میڈیا کے تجزیہ میں کچھ مسئلہ پیش آیا ہے۔ براہ کرم دوبارہ کوشش کریں۔' 
-      : 'There was an issue processing your market query or media files. Please ensure the chart is clear and try again.';
+      : 'Market data analysis error. Please try again or re-upload your chart. (Technical issue occurred).';
   }
 
   const aiMessage: Message = {
