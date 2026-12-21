@@ -71,12 +71,12 @@ export function ChatInput() {
 
   return (
     <div className="border-t border-white/5 bg-background/95 backdrop-blur-xl safe-bottom">
-      <div className="container mx-auto max-w-4xl p-2 sm:p-3">
+      <div className="container mx-auto max-w-4xl p-2 sm:p-2.5">
         {/* Attachment Previews */}
         {(imagePreview || audioUri) && (
           <div className="mb-2 flex flex-wrap gap-2 animate-in fade-in slide-in-from-bottom-1">
             {imagePreview && (
-              <div className="relative h-12 w-12 overflow-hidden rounded-lg border border-primary/30 shadow-2xl">
+              <div className="relative h-10 w-10 overflow-hidden rounded-lg border border-primary/30 shadow-2xl">
                 <Image 
                   src={imagePreview} 
                   alt="Preview" 
@@ -93,7 +93,7 @@ export function ChatInput() {
               </div>
             )}
             {audioUri && (
-              <div className="flex h-10 items-center gap-2 rounded-lg border border-primary/30 bg-primary/5 px-2 shadow-xl">
+              <div className="flex h-8 items-center gap-2 rounded-lg border border-primary/30 bg-primary/5 px-2 shadow-xl">
                 <Mic size={10} className="text-primary" />
                 <span className="text-[8px] font-bold text-zinc-100">Audio</span>
                 <button
@@ -113,7 +113,7 @@ export function ChatInput() {
             ref={textareaRef}
             name="message"
             placeholder={isRecording ? "Recording..." : "Type message..."}
-            className="min-h-[38px] max-h-24 w-full resize-none border-none bg-transparent py-2 pl-3 pr-3 text-sm leading-tight focus-visible:ring-0"
+            className="min-h-[32px] max-h-20 w-full resize-none border-none bg-transparent py-1.5 pl-3 pr-3 text-sm leading-tight focus-visible:ring-0"
             required={!imagePreview && !audioUri}
             disabled={pending || isRecording}
             onKeyDown={(e) => {
@@ -135,28 +135,28 @@ export function ChatInput() {
                 type="button"
                 variant="ghost"
                 size="icon"
-                className="h-8 w-8 rounded-md text-zinc-400 hover:text-primary active:scale-90"
+                className="h-7 w-7 rounded-md text-zinc-400 hover:text-primary active:scale-90"
                 onClick={() => {
                   fileInputRef.current?.removeAttribute('capture');
                   fileInputRef.current?.click();
                 }}
                 disabled={pending}
               >
-                <ImageIcon className="h-3.5 w-3.5" />
+                <ImageIcon className="h-3 w-3" />
               </Button>
 
               <Button
                 type="button"
                 variant="ghost"
                 size="icon"
-                className="h-8 w-8 rounded-md text-zinc-400 hover:text-primary active:scale-90"
+                className="h-7 w-7 rounded-md text-zinc-400 hover:text-primary active:scale-90"
                 onClick={() => {
                   fileInputRef.current?.setAttribute('capture', 'environment');
                   fileInputRef.current?.click();
                 }}
                 disabled={pending}
               >
-                <Camera className="h-3.5 w-3.5" />
+                <Camera className="h-3 w-3" />
               </Button>
 
               <Button
@@ -164,24 +164,24 @@ export function ChatInput() {
                 variant="ghost"
                 size="icon"
                 className={cn(
-                  "h-8 w-8 rounded-md transition-all active:scale-90",
+                  "h-7 w-7 rounded-md transition-all active:scale-90",
                   isRecording ? "bg-red-500/20 text-red-500 animate-pulse" : "text-zinc-400 hover:text-primary"
                 )}
                 onClick={isRecording ? stopRecording : startRecording}
                 disabled={pending}
               >
-                {isRecording ? <MicOff className="h-3.5 w-3.5" /> : <Mic className="h-3.5 w-3.5" />}
+                {isRecording ? <MicOff className="h-3 w-3" /> : <Mic className="h-3 w-3" />}
               </Button>
             </div>
 
             <Button
               type="submit"
               size="icon"
-              className="h-8 w-8 rounded-md vip-gradient text-background shadow-md disabled:opacity-50 active:scale-95 transition-transform"
+              className="h-7 w-7 rounded-md vip-gradient text-background shadow-md disabled:opacity-50 active:scale-95 transition-transform"
               disabled={pending || isRecording}
               aria-label="Send message"
             >
-              <Send className="h-3.5 w-3.5" />
+              <Send className="h-3 w-3" />
             </Button>
           </div>
         </div>
