@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { TrendingUp, ShieldCheck, Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 
 type HeaderProps = {
   onMenuClick?: () => void;

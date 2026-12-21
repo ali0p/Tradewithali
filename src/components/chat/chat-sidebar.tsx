@@ -92,7 +92,7 @@ export function ChatSidebar({
         </ScrollArea>
       </div>
 
-      <div className="p-4 mt-auto border-t border-white/5 bg-black/20 space-y-4">
+      <div className="p-4 mt-auto border-t border-white/5 bg-black/20 space-y-3">
         <Dialog>
           <DialogTrigger asChild>
             <Button variant="ghost" className="w-full justify-start gap-3 rounded-xl text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all h-10 text-xs">

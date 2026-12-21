@@ -71,43 +71,48 @@ export function ChatInput() {
 
   return (
     <div className="border-t border-white/5 bg-background/95 backdrop-blur-xl safe-bottom">
-      <div className="container mx-auto max-w-4xl p-2 sm:p-2.5">
+      <div className="container mx-auto max-w-4xl p-2 sm:p-3">
         {(imagePreview || audioUri) && (
           <div className="mb-2 flex flex-wrap gap-2 animate-in fade-in slide-in-from-bottom-1">
             {imagePreview && (
-              <div className="relative h-10 w-10 overflow-hidden rounded-lg border border-primary/30 shadow-2xl">
+              <div className="relative h-12 w-12 overflow-hidden rounded-lg border border-primary/30 shadow-2xl">
                 <Image src={imagePreview} alt="Preview" fill className="object-cover" />
                 <button
                   type="button"
                   onClick={() => setImagePreview(null)}
                   className="absolute right-0.5 top-0.5 rounded-full bg-black/60 p-0.5 text-white"
                 >
-                  <X size={8} />
+                  <X size={10} />
                 </button>
               </div>
             )}
             {audioUri && (
-              <div className="flex h-8 items-center gap-2 rounded-lg border border-primary/30 bg-primary/5 px-2 shadow-xl">
-                <Mic size={10} className="text-primary" />
-                <span className="text-[8px] font-bold text-zinc-100">Audio</span>
+              <div className="flex h-12 items-center gap-2 rounded-lg border border-primary/30 bg-primary/5 px-2.5 shadow-xl">
+                <div className="flex h-6 w-6 items-center justify-center rounded-md bg-primary text-background">
+                  <Mic size={12} />
+                </div>
+                <div className="flex flex-col">
+                  <span className="text-[7px] font-black uppercase tracking-wider text-primary">Voice</span>
+                  <span className="text-[9px] font-bold text-zinc-100">Ready</span>
+                </div>
                 <button
                   type="button"
                   onClick={() => setAudioUri(null)}
-                  className="text-zinc-400"
+                  className="ml-1 text-zinc-400 hover:text-white"
                 >
-                  <X size={10} />
+                  <X size={12} />
                 </button>
               </div>
             )}
           </div>
         )}
 
-        <div className="relative overflow-hidden rounded-xl border border-white/10 bg-zinc-900/60 shadow-inner">
+        <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/60 shadow-inner group transition-all focus-within:border-primary/30">
           <Textarea
             ref={textareaRef}
             name="message"
-            placeholder={isRecording ? "Recording..." : "Type message..."}
-            className="min-h-[32px] max-h-20 w-full resize-none border-none bg-transparent py-1.5 pl-3 pr-3 text-sm leading-tight focus-visible:ring-0"
+            placeholder={isRecording ? "Recording..." : "VIP Analysis..."}
+            className="min-h-[44px] max-h-32 w-full resize-none border-none bg-transparent py-3 pl-4 pr-4 text-sm leading-snug focus-visible:ring-0"
             required={!imagePreview && !audioUri}
             disabled={pending || isRecording}
             onKeyDown={(e) => {
@@ -118,8 +123,8 @@ export function ChatInput() {
             }}
           />
 
-          <div className="flex items-center justify-between border-t border-white/5 bg-black/20 p-1">
-            <div className="flex items-center gap-0.5">
+          <div className="flex items-center justify-between border-t border-white/5 bg-black/40 p-1.5">
+            <div className="flex items-center gap-1">
               <input type="file" accept="image/*" className="hidden" ref={fileInputRef} onChange={handleFileChange} />
               <input type="hidden" name="imageUri" value={imagePreview || ''} />
               <input type="hidden" name="audioUri" value={audioUri || ''} />
@@ -128,28 +133,28 @@ export function ChatInput() {
                 type="button"
                 variant="ghost"
                 size="icon"
-                className="h-7 w-7 rounded-md text-zinc-400 hover:text-primary active:scale-90"
-                onClick={() => {
-                  fileInputRef.current?.removeAttribute('capture');
-                  fileInputRef.current?.click();
-                }}
-                disabled={pending}
-              >
-                <ImageIcon className="h-3 w-3" />
-              </Button>
-
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon"
-                className="h-7 w-7 rounded-md text-zinc-400 hover:text-primary active:scale-90"
+                className="h-8 w-8 rounded-lg text-zinc-400 hover:text-primary active:scale-90 transition-all"
                 onClick={() => {
                   fileInputRef.current?.setAttribute('capture', 'environment');
                   fileInputRef.current?.click();
                 }}
                 disabled={pending}
               >
-                <Camera className="h-3 w-3" />
+                <Camera className="h-4 w-4" />
+              </Button>
+
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                className="h-8 w-8 rounded-lg text-zinc-400 hover:text-primary active:scale-90 transition-all"
+                onClick={() => {
+                  fileInputRef.current?.removeAttribute('capture');
+                  fileInputRef.current?.click();
+                }}
+                disabled={pending}
+              >
+                <ImageIcon className="h-4 w-4" />
               </Button>
 
               <Button
@@ -157,24 +162,24 @@ export function ChatInput() {
                 variant="ghost"
                 size="icon"
                 className={cn(
-                  "h-7 w-7 rounded-md transition-all active:scale-90",
+                  "h-8 w-8 rounded-lg transition-all active:scale-90",
                   isRecording ? "bg-red-500/20 text-red-500 animate-pulse" : "text-zinc-400 hover:text-primary"
                 )}
                 onClick={isRecording ? stopRecording : startRecording}
                 disabled={pending}
               >
-                {isRecording ? <MicOff className="h-3 w-3" /> : <Mic className="h-3 w-3" />}
+                {isRecording ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
               </Button>
             </div>
 
             <Button
               type="submit"
               size="icon"
-              className="h-7 w-7 rounded-md vip-gradient text-background shadow-md disabled:opacity-50 active:scale-95 transition-transform"
+              className="h-8 w-8 rounded-lg vip-gradient text-background shadow-lg shadow-primary/20 disabled:opacity-50 active:scale-95 transition-all"
               disabled={pending || isRecording}
               aria-label="Send message"
             >
-              <Send className="h-3 w-3" />
+              <Send className="h-4 w-4" />
             </Button>
           </div>
         </div>
