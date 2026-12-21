@@ -4,13 +4,14 @@ import { useFormStatus } from 'react-dom';
 import { Send, Camera, Mic, X, MicOff, Image as ImageIcon } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
-import { useRef, useState } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
 
 export function ChatInput() {
   const { pending } = useFormStatus();
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [audioUri, setAudioUri] = useState<string | null>(null);
   const [isRecording, setIsRecording] = useState(false);
@@ -61,13 +62,21 @@ export function ChatInput() {
     }
   };
 
+  // Adjust textarea height on mobile
+  useEffect(() => {
+    if (textareaRef.current) {
+      textareaRef.current.style.height = 'auto';
+      textareaRef.current.style.height = `${Math.min(textareaRef.current.scrollHeight, 120)}px`;
+    }
+  }, [pending]);
+
   return (
-    <div className="border-t border-white/5 bg-background/80 backdrop-blur-xl">
-      <div className="container mx-auto max-w-4xl p-3 sm:p-6 pb-6 sm:pb-8">
+    <div className="border-t border-white/5 bg-background/95 backdrop-blur-xl safe-bottom">
+      <div className="container mx-auto max-w-4xl p-2 sm:p-6 pb-4 sm:pb-8">
         {(imagePreview || audioUri) && (
-          <div className="mb-4 flex flex-wrap gap-2 animate-in fade-in slide-in-from-bottom-2">
+          <div className="mb-3 flex flex-wrap gap-2 animate-in fade-in slide-in-from-bottom-2">
             {imagePreview && (
-              <div className="relative h-20 w-20 overflow-hidden rounded-xl border border-primary/30 shadow-2xl shadow-primary/10">
+              <div className="relative h-16 w-16 sm:h-20 sm:w-20 overflow-hidden rounded-xl border border-primary/30 shadow-2xl shadow-primary/10">
                 <Image 
                   src={imagePreview} 
                   alt="Preview" 
@@ -84,13 +93,13 @@ export function ChatInput() {
               </div>
             )}
             {audioUri && (
-              <div className="flex h-20 items-center gap-3 rounded-xl border border-primary/30 bg-primary/5 px-3 shadow-xl">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-background">
-                  <Mic size={16} />
+              <div className="flex h-16 items-center gap-3 rounded-xl border border-primary/30 bg-primary/5 px-3 shadow-xl">
+                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-background">
+                  <Mic size={14} />
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-[8px] font-black uppercase tracking-[0.1em] text-primary">Voice Note</span>
-                  <span className="text-[10px] font-bold text-zinc-100">Ready</span>
+                  <span className="text-[7px] font-black uppercase tracking-[0.1em] text-primary leading-none mb-0.5">Voice Note</span>
+                  <span className="text-[9px] font-bold text-zinc-100 leading-none">Ready</span>
                 </div>
                 <button
                   type="button"
@@ -104,17 +113,17 @@ export function ChatInput() {
           </div>
         )}
 
-        <div className="relative flex items-end gap-2">
+        <div className="relative flex items-center gap-2">
           <input type="file" accept="image/*" className="hidden" ref={fileInputRef} onChange={handleFileChange} />
           <input type="hidden" name="imageUri" value={imagePreview || ''} />
           <input type="hidden" name="audioUri" value={audioUri || ''} />
           
-          <div className="flex items-center gap-1 p-1 rounded-xl bg-white/5 border border-white/5">
+          <div className="flex items-center gap-0.5 p-0.5 rounded-xl bg-white/5 border border-white/5">
             <Button
               type="button"
               variant="ghost"
               size="icon"
-              className="h-10 w-10 rounded-lg text-muted-foreground hover:text-primary transition-all"
+              className="h-10 w-10 rounded-lg text-muted-foreground hover:text-primary active:scale-90 transition-all"
               onClick={() => {
                 fileInputRef.current?.setAttribute('capture', 'environment');
                 fileInputRef.current?.click();
@@ -128,22 +137,8 @@ export function ChatInput() {
               type="button"
               variant="ghost"
               size="icon"
-              className="h-10 w-10 rounded-lg text-muted-foreground hover:text-primary transition-all"
-              onClick={() => {
-                fileInputRef.current?.removeAttribute('capture');
-                fileInputRef.current?.click();
-              }}
-              disabled={pending}
-            >
-              <ImageIcon className="h-5 w-5" />
-            </Button>
-
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
               className={cn(
-                "h-10 w-10 rounded-lg transition-all",
+                "h-10 w-10 rounded-lg active:scale-90 transition-all",
                 isRecording ? "bg-red-500/20 text-red-500 animate-pulse" : "text-muted-foreground hover:text-primary"
               )}
               onClick={isRecording ? stopRecording : startRecording}
@@ -153,11 +148,12 @@ export function ChatInput() {
             </Button>
           </div>
 
-          <div className="relative flex-1 group">
+          <div className="relative flex-1">
             <Textarea
+              ref={textareaRef}
               name="message"
-              placeholder={isRecording ? "Recording..." : "Analysis request..."}
-              className="min-h-[44px] max-h-32 resize-none rounded-xl border-white/5 bg-zinc-900/50 py-3 pl-4 pr-12 focus-visible:ring-primary/20 transition-all text-sm"
+              placeholder={isRecording ? "Recording voice..." : "Analysis request..."}
+              className="min-h-[44px] max-h-32 resize-none rounded-xl border-white/10 bg-zinc-900/50 py-3 pl-4 pr-12 focus-visible:ring-primary/20 transition-all text-sm leading-tight"
               required={!imagePreview && !audioUri}
               disabled={pending || isRecording}
               onKeyDown={(e) => {
@@ -170,7 +166,7 @@ export function ChatInput() {
             <Button
               type="submit"
               size="icon"
-              className="absolute right-1.5 bottom-1.5 h-8 w-8 rounded-lg vip-gradient text-background shadow-lg shadow-primary/20 disabled:opacity-50"
+              className="absolute right-1.5 top-1/2 -translate-y-1/2 h-8 w-8 rounded-lg vip-gradient text-background shadow-lg shadow-primary/20 disabled:opacity-50 active:scale-95"
               disabled={pending || isRecording}
               onClick={() => {
                 setTimeout(() => {
@@ -178,6 +174,7 @@ export function ChatInput() {
                   setAudioUri(null);
                 }, 100);
               }}
+              aria-label="Send"
             >
               <Send className="h-4 w-4" />
             </Button>

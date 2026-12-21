@@ -17,14 +17,20 @@ export function MessageList({ messages, onEdit, onDelete }: MessageListProps) {
 
   useEffect(() => {
     if (listRef.current) {
-      listRef.current.scrollTop = listRef.current.scrollHeight;
+      // Use requestAnimationFrame for smoother scrolling on mobile
+      requestAnimationFrame(() => {
+        listRef.current?.scrollTo({
+          top: listRef.current.scrollHeight,
+          behavior: 'smooth'
+        });
+      });
     }
   }, [messages, pending]);
 
   return (
     <div
       ref={listRef}
-      className="flex-1 space-y-6 overflow-y-auto px-4 pb-24 pt-6"
+      className="flex-1 space-y-4 overflow-y-auto px-3 sm:px-4 pb-20 pt-4 scrollbar-hide"
     >
       {messages.map((message) => (
         <ChatMessage 
@@ -35,17 +41,15 @@ export function MessageList({ messages, onEdit, onDelete }: MessageListProps) {
         />
       ))}
       {pending && (
-        <ChatMessage 
-          id="pending"
-          role="assistant" 
-          content=""
-        >
-          <div className="flex items-center space-x-2">
-            <div className="h-2 w-2 animate-bounce rounded-full bg-primary/40 [animation-delay:-0.3s]" />
-            <div className="h-2 w-2 animate-bounce rounded-full bg-primary/40 [animation-delay:-0.15s]" />
-            <div className="h-2 w-2 animate-bounce rounded-full bg-primary/40" />
+        <div className="flex items-start gap-3 mb-8">
+          <div className="flex h-8 w-8 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg bg-primary/20 text-primary">
+            <div className="flex items-center space-x-1">
+              <div className="h-1 w-1 animate-bounce rounded-full bg-primary [animation-delay:-0.3s]" />
+              <div className="h-1 w-1 animate-bounce rounded-full bg-primary [animation-delay:-0.15s]" />
+              <div className="h-1 w-1 animate-bounce rounded-full bg-primary" />
+            </div>
           </div>
-        </ChatMessage>
+        </div>
       )}
     </div>
   );
