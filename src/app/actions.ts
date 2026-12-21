@@ -27,6 +27,9 @@ export async function submitQuery(
     return prevState;
   }
 
+  const urduPattern = /[\u0600-\u06FF]/;
+  const isUrdu = urduPattern.test(userInput || "");
+
   const userMessage: Message = {
     id: Date.now().toString(),
     role: 'user',
@@ -40,8 +43,6 @@ export async function submitQuery(
 
   try {
     const lowerCaseInput = (userInput || "").toLowerCase();
-    const urduPattern = /[\u0600-\u06FF]/;
-    const isUrdu = urduPattern.test(userInput || "");
     const languageInstruction = isUrdu ? ' Please respond in Urdu.' : ' Please respond in English.';
 
     const tradeKeywords = ['suggest', 'trade', 'signal', 'entry', 'buy', 'sell', 'gold', 'xauusd', 'تجارت', 'سگنل'];
