@@ -57,7 +57,7 @@ export function ChatMessage({
             : 'bg-zinc-800 text-zinc-400 border border-white/5'
         )}
       >
-        {isAssistant ? <Sparkles size={14} className="sm:size-18" /> : <User size={14} className="sm:size-18" />}
+        {isAssistant ? <Sparkles size={14} /> : <User size={14} />}
       </div>
       
       <div className={cn(
@@ -91,8 +91,8 @@ export function ChatMessage({
                 onChange={(e) => setEditValue(e.target.value)}
               />
               <div className="flex justify-end gap-2">
-                <Button size="sm" variant="ghost" className="text-[10px] uppercase font-bold" onClick={() => setIsEditing(false)}>Cancel</Button>
-                <Button size="sm" className="text-[10px] uppercase font-bold bg-primary text-background" onClick={handleSaveEdit}>Save</Button>
+                <Button size="sm" variant="ghost" onClick={() => setIsEditing(false)}>Cancel</Button>
+                <Button size="sm" className="bg-primary text-background" onClick={handleSaveEdit}>Save</Button>
               </div>
             </div>
           ) : (
@@ -119,7 +119,7 @@ export function ChatMessage({
         )}>
           <button
             onClick={handleCopy}
-            className="p-1.5 text-muted-foreground/60 hover:text-primary active:text-primary transition-colors bg-white/5 rounded-lg"
+            className="p-1.5 text-muted-foreground/60 hover:text-primary transition-colors bg-white/5 rounded-lg"
           >
             {isCopied ? <Check size={12} className="text-green-500" /> : <Copy size={12} />}
           </button>

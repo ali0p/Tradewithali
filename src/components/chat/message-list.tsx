@@ -17,7 +17,6 @@ export function MessageList({ messages, onEdit, onDelete }: MessageListProps) {
 
   useEffect(() => {
     if (listRef.current) {
-      // Use requestAnimationFrame for smoother scrolling on mobile
       requestAnimationFrame(() => {
         listRef.current?.scrollTo({
           top: listRef.current.scrollHeight,

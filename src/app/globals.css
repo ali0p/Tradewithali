@@ -35,7 +35,7 @@
   body {
     @apply bg-background text-foreground antialiased selection:bg-primary/30;
     font-feature-settings: "rlig" 1, "calt" 1;
-    overscroll-behavior-y: none; /* Prevent pull-to-refresh feel if not needed */
+    overscroll-behavior-y: none;
   }
 }
 
@@ -72,6 +72,10 @@
 ::-webkit-scrollbar-thumb {
   background: hsl(var(--border));
   border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.5);
 }
 
 .scrollbar-hide::-webkit-scrollbar {

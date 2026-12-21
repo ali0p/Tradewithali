@@ -72,17 +72,11 @@ export function ChatInput() {
   return (
     <div className="border-t border-white/5 bg-background/95 backdrop-blur-xl safe-bottom">
       <div className="container mx-auto max-w-4xl p-2 sm:p-2.5">
-        {/* Attachment Previews */}
         {(imagePreview || audioUri) && (
           <div className="mb-2 flex flex-wrap gap-2 animate-in fade-in slide-in-from-bottom-1">
             {imagePreview && (
               <div className="relative h-10 w-10 overflow-hidden rounded-lg border border-primary/30 shadow-2xl">
-                <Image 
-                  src={imagePreview} 
-                  alt="Preview" 
-                  fill 
-                  className="object-cover" 
-                />
+                <Image src={imagePreview} alt="Preview" fill className="object-cover" />
                 <button
                   type="button"
                   onClick={() => setImagePreview(null)}
@@ -124,7 +118,6 @@ export function ChatInput() {
             }}
           />
 
-          {/* Integrated Actions Footer inside the box */}
           <div className="flex items-center justify-between border-t border-white/5 bg-black/20 p-1">
             <div className="flex items-center gap-0.5">
               <input type="file" accept="image/*" className="hidden" ref={fileInputRef} onChange={handleFileChange} />

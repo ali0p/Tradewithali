@@ -1,6 +1,6 @@
 'use client';
 
-import { MessageSquare, Plus, Trash2, History, LayoutDashboard, Settings, Sliders, Globe, Shield } from 'lucide-react';
+import { MessageSquare, Plus, Trash2, History, LayoutDashboard, Settings, Sliders, Globe } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
