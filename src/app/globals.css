@@ -33,14 +33,9 @@
     -webkit-tap-highlight-color: transparent;
   }
   body {
-    @apply bg-background text-foreground antialiased selection:bg-primary/30;
-    font-feature-settings: "rlig" 1, "calt" 1;
+    @apply bg-background text-foreground antialiased;
     overscroll-behavior-y: none;
   }
-}
-
-.glass-card {
-  @apply bg-card/40 backdrop-blur-xl border border-white/5;
 }
 
 .vip-gradient {
@@ -52,19 +47,10 @@
   background-image: linear-gradient(135deg, #ffd700 0%, #b8860b 100%);
 }
 
-.safe-top {
-  padding-top: env(safe-area-inset-top);
-}
-
 .safe-bottom {
   padding-bottom: env(safe-area-inset-bottom);
 }
 
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
-}
-
-.scrollbar-hide {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
 }
