@@ -41,10 +41,22 @@ export function ChatSidebar({ threads, activeThreadId, onNewChat, onSelectThread
         <ScrollArea className="flex-1">
           <div className="space-y-1 pb-6">
             {threads.map((thread) => (
-              <div key={thread.id} className={cn("group relative flex items-center rounded-xl px-3 py-2 text-xs font-medium cursor-pointer", activeThreadId === thread.id ? "bg-primary/10 text-primary border border-primary/20" : "text-muted-foreground hover:bg-white/5")} onClick={() => onSelectThread(thread.id)}>
+              <div 
+                key={thread.id} 
+                className={cn(
+                  "group relative flex items-center rounded-xl px-3 py-2 text-xs font-medium cursor-pointer transition-colors", 
+                  activeThreadId === thread.id 
+                    ? "bg-primary/10 text-primary border border-primary/20" 
+                    : "text-muted-foreground hover:bg-white/5"
+                )} 
+                onClick={() => onSelectThread(thread.id)}
+              >
                 <MessageSquare size={14} className="mr-3 shrink-0 opacity-70" />
                 <span className="truncate pr-6">{thread.title}</span>
-                <button onClick={(e) => { e.stopPropagation(); onDeleteThread(thread.id); }} className="absolute right-3 opacity-0 group-hover:opacity-100 hover:text-destructive">
+                <button 
+                  onClick={(e) => { e.stopPropagation(); onDeleteThread(thread.id); }} 
+                  className="absolute right-3 opacity-0 group-hover:opacity-100 hover:text-destructive transition-opacity"
+                >
                   <Trash2 size={12} />
                 </button>
               </div>

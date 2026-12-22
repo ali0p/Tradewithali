@@ -50,8 +50,8 @@ const prompt = ai.definePrompt({
 
   User Context:
   - Query: {{{query}}}
-  {{#if image}}- Chart Reference: {{media url=image}}{{if}}
-  {{#if audio}}- Voice Intent: {{media url=audio}}{{if}}
+  {{#if image}}- Chart Reference: {{media url=image}}{{/if}}
+  {{#if audio}}- Voice Intent: {{media url=audio}}{{/if}}
   `,
 });
 

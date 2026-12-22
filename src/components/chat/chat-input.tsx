@@ -65,7 +65,7 @@ export function ChatInput() {
 
   return (
     <div className="border-t border-white/5 bg-background/95 backdrop-blur-xl safe-bottom">
-      <div className="container mx-auto max-w-4xl p-2.5">
+      <div className="container mx-auto max-w-4xl p-2 sm:p-2.5">
         {(imagePreview || audioUri) && (
           <div className="mb-2 flex flex-wrap gap-2 px-1">
             {imagePreview && (

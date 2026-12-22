@@ -57,11 +57,11 @@ export async function submitQuery(
       });
       aiResponseContent = chat.response;
     }
-  } catch (error) {
+  } catch (error: any) {
     console.error('Genkit Error:', error);
     aiResponseContent = isUrduScript 
-      ? "Maazrat, system busy hai. Dubara try karein." 
-      : "I'm having trouble connecting to the market. Please try again, Ali.";
+      ? "Maazrat, system busy hai. Dubara try karein. (Make sure API Key is set in Vercel)" 
+      : "I'm having trouble connecting to the market. Please ensure your Gemini API Key is configured in Vercel settings.";
   }
 
   return {
